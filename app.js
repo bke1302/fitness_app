@@ -328,13 +328,13 @@ const EX = {
     muscles:'דלטואיד קדמי + אמצעי, טריצפס, טרפז עליון.',
     tips:['אגן גבוה ככל האפשר','הראש יורד לכיוון הרצפה בין הידיים','מרפקים אחורה — לא לצדדים','שדרוג: רגליים על כיסא']},
   doorRow:{name:'חתירה אופקית — שולחן/סדין',en:'Inverted Row (Table/Sheet)',e:'',cat:'גב אמצעי',sets:'4×8–15',rest:'90 שנ׳',lvl:'בינוני',eq:'none',
-    desc:'שכיבה מתחת לשולחן יציב ומשיכת החזה אליו, או סדין כרוך בדלת. תרגיל המשיכה הביתי החשוב ביותר.',
+    desc:'שכיבה מתחת לשולחן כבד ויציב ומשיכת החזה אליו. חלופה: סדין עם קשר עבה שנעול מאחורי דלת סגורה ונעולה, כשמושכים לכיוון שסוגר את הדלת. תרגיל המשיכה הביתי החשוב ביותר.',
     muscles:'Rhomboids, Lat, Trapezius, בייסס, כתף אחורית.',
-    tips:['גוף ישר — אגן לא שמוט','משוך שכמות יחד לפני שהידיים מושכות','רגליים ישרות = קשה, ברכיים כפופות = קל','ודא שהשולחן יציב לחלוטין']},
+    tips:['לפני כל אימון מושכים פעם אחת בזהירות ובודקים שהשולחן לא מתרומם ולא מחליק','גוף ישר — אגן לא שמוט','משוך שכמות יחד לפני שהידיים מושכות','רגליים ישרות = קשה, ברכיים כפופות = קל','אחיזה הפוכה, כפות הידיים אליך, מעבירה עבודה ליד הקדמית']},
   chinupHome:{name:'מתח על משקוף',en:'Doorframe Pull-up / Chin-up',e:'',cat:'גב רחב',sets:'4×3–10',rest:'2–3 דק׳',lvl:'כבד',eq:'none',
     desc:'דורש מוט מתח לדלת (עלות זניחה, שווה כל שקל). אין לו תחליף אמיתי לרוחב הגב בבית.',
     muscles:'Latissimus Dorsi, בייסס, כתף אחורית.',
-    tips:['לא מצליח חזרה? עשה רק ירידות איטיות 5 שנ׳','אחיזה הפוכה קלה יותר למתחילים','טווח מלא — תלייה מלאה למטה','12 חזרות בסט? הוסף משקל בתיק גב']},
+    tips:['לא מצליח חזרה? עשה רק ירידות איטיות 5 שנ׳','אחיזה הפוכה קלה יותר למתחילים','טווח מלא — תלייה מלאה למטה','10 חזרות בכל הסטים? מוסיפים משקל בתיק גב','בודקים את המוט בתלייה קצרה לפני כל אימון']},
   bwSquat:{name:'סקוואט משקל גוף',en:'Bodyweight Squat',e:'',cat:'כל הרגל',sets:'4×15–25',rest:'90 שנ׳',lvl:'קל',eq:'none',
     desc:'הבסיס. כשמגיע ל-25 חזרות נקיות — עבור לגרסאות חד-רגליות, לא ליותר חזרות.',
     muscles:'Quadriceps, Glutes, Hamstrings, ליבה.',
@@ -454,10 +454,109 @@ const EX = {
   dbReverseLunge:{name:'פסיעה אחורה עם משקולות',en:'DB Reverse Lunge',e:'',cat:'כל הרגל',sets:'3×10–12 לצד',rest:'2 דק׳',lvl:'בינוני',eq:'db',
     desc:'משקולות בידיים בצדי הגוף, פסיעה אחורה לכריעה ודחיפה חזרה. קל יותר לברכיים מפסיעה קדימה, ועדיין מלא לרגל.',
     muscles:'Quadriceps, Glutes, Hamstrings, שרירי איזון.',
-    tips:['צעד אחורה ארוך, לא קצר','ברך קדמית לא עוברת את קצות האצבעות','גו זקוף כל הדרך','דחוף מהעקב הקדמי בחזרה']}
+    tips:['צעד אחורה ארוך, לא קצר','ברך קדמית לא עוברת את קצות האצבעות','גו זקוף כל הדרך','דחוף מהעקב הקדמי בחזרה']},
+
+  closePushup:{name:'שכיבות סמיכה צרות',en:'Close-Grip Push-up',e:'',cat:'טריצפס',sets:'3×6–15',rest:'90 שנ׳',lvl:'בינוני',eq:'none',
+    desc:'שכיבות סמיכה עם כפות ידיים מתחת לכתפיים ומרפקים שנשארים צמודים לגוף. מעבירות את העבודה מהחזה אל היד האחורית, בלי שום משקל מעל הראש.',
+    muscles:'טריצפס, חזה, כתף קדמית.',
+    tips:['המרפקים מחליקים לאורך הצלעות','גוף ישר מהעקבים עד הראש','קשה מדי? ידיים על כיסא או על ספה','קל מדי? רגליים על כיסא']},
+
+  // ═══ קטלבל (eq:'kb') ═══
+  // Written for ONE bell: every entry here can be done with a single
+  // kettlebell, so a swap never offers something the lifter cannot load.
+  // The bell goes up in 4 kg steps — a quarter of the load at 16 kg — which is
+  // why these progress through _prescribeKb and not the plate arithmetic.
+  // prog:'density' marks the ballistic and skill lifts: they are never taken
+  // to failure, so rep targets are fixed and progress is rest and sets.
+  kbDeadlift:{name:'דדליפט קטלבל',en:'Kettlebell Deadlift',e:'',cat:'גב תחתון + ירך אחורי',sets:'3×8–12',rest:'90 שנ׳',lvl:'קל',eq:'kb',
+    desc:'הקטלבל על הרצפה בין הקרסוליים, שולחים את האגן אחורה ומרימים לעמידה זקופה. זו התנועה שלומדים לפני הסווינג: אותו כיפוף מהאגן, בלי המהירות.',
+    muscles:'ישבן, ירך אחורי, זוקפי הגב, אחיזה.',
+    tips:['האגן הולך אחורה, השוקיים כמעט אנכיות','גב ישר וכתפיים רחוקות מהאוזניים','בסיום עומדים זקוף, בלי להישען אחורה','זה לא סקוואט, אבל הברכיים מתכופפות כמה שצריך כדי להגיע לידית בגב ישר. לא מגיעים? מניחים את הקטלבל על ספר עבה או על מדרגה נמוכה']},
+  kbSwing:{name:'סווינג קטלבל (הנפה)',en:'Kettlebell Swing',e:'',cat:'ירך אחורי — כוח מתפרץ',sets:'5×10',rest:'60 שנ׳',lvl:'בינוני',eq:'kb',prog:'density',
+    progNote:'אותו משקל, חזרות נקיות ומהירות, לא עד כישלון. מתקדמים בסדר הזה: סווינג ביד אחת, אחר כך עוד סטים עד שבעה, ורק אז הקטלבל הבא',
+    ramp:4,rampReps:5,firstNote:'ארבעת האימונים הראשונים: חמש חזרות בסט, וכל חזרה מתחילה מעצירה מלאה על הרצפה. רק אחרי דדליפט קטלבל נקי',
+    desc:'הנפה בשתי ידיים עד גובה החזה. הכוח מגיע מיישור חד של האגן, והידיים רק מחזיקות. לא מרימים מעל הראש ולא עובדים עד כישלון.',
+    muscles:'ישבן, ירך אחורי, זוקפי הגב, רחב גבי, אחיזה.',
+    tips:['מתחילים כשהקטלבל על הרצפה, כף רגל לפניך: מטים אותו אליך ומעיפים אחורה בין הרגליים. מסיימים באותה דרך, מניחים אותו קדימה על הרצפה בגב ישר','כיפוף מהאגן ולא סקוואט: הכתפיים מעל האגן, האגן מעל הברכיים','מעבירים את הקטלבל אחורה בין הירכיים, קרוב למפשעה, והאמות נוגעות בירך הפנימית','למעלה הגוף נעול כמו בפלאנק: ישבן ובטן מכווצים','הידיים הן חבלים, הגובה מגיע מהאגן','מפנים שני מטרים מלפנים, והידית לא משתחררת מהיד','לא מניפים עם כאב גב פעיל או כאב שמקרין לרגל']},
+  kbClean:{name:'קלין קטלבל',en:'Kettlebell Clean',e:'',cat:'ירך אחורי — כוח מתפרץ',sets:'5×5 לצד',rest:'60 שנ׳',lvl:'קשה',eq:'kb',prog:'density',gate:true,
+    progNote:'אותו משקל וחזרות נקיות. כשכל הסטים חלקים, בלי מכה באמה, אפשר לעבור לקטלבל הבא',
+    desc:'מסווינג ביד אחת אל מנח הראק: הקטלבל נשען על האמה והמרפק צמוד לצלעות. זו הדרך להביא משקל כבד לכתף לפני לחיצה. דורש שליטה בסווינג ביד אחת.',
+    muscles:'ישבן, ירך אחורי, רחב גבי, אמות.',
+    tips:['הקטלבל נשאר קרוב לגוף, כמו סגירת רוכסן של מעיל','היד עוקפת את הקטלבל, הוא לא מתהפך על האמה','נחיתה רכה, מרפק על הצלעות ופרק יד ישר','מכה באמה היא סימן שהמסלול רחב מדי']},
+  kbSingleLegRdl:{name:'דדליפט רומני על רגל אחת — קטלבל',en:'Single-Leg Kettlebell Romanian Deadlift',e:'',cat:'ירך אחורי',sets:'3×8–12 לצד',rest:'75 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'עמידה על רגל אחת, הקטלבל ביד הנגדית, רכינה מהאגן עד שהגו כמעט מקביל לרצפה. מעמיס את הירך האחורית גם במשקל קל, ולכן מתאים לקטלבל אחד.',
+    muscles:'ירך אחורי, ישבן, מייצבי האגן, זוקפי הגב.',
+    tips:['האגן נשאר מקביל לרצפה, לא נפתח לצד','הרגל האחורית והגו נעים כקו אחד','ברך הרגל העומדת רכה, לא נעולה','אפשר לגעת בקיר ביד הפנויה עד שהאיזון מתייצב']},
+  kbGobletSquat:{name:'סקוואט גביע עם קטלבל',en:'Kettlebell Goblet Squat',e:'',cat:'כל הרגל',sets:'4×8–15',rest:'90 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'הקטלבל צמוד לחזה, אחיזה בצדי הידית, וירידה עמוקה בין הברכיים. כשהמשקל נהיה קל מדי, עוצרים שתי שניות למטה או מאטים את הירידה.',
+    muscles:'ארבע ראשי, ישבן, ליבה, גב עליון.',
+    tips:['הקטלבל צמוד לחזה כל הדרך','המרפקים עוברים בצד הפנימי של הברכיים','כל כף הרגל על הרצפה, העקבים לא מתרוממים','חזה גבוה, הגו לא קורס קדימה']},
+  kbSplitSquat:{name:'סקוואט בולגרי עם קטלבל',en:'Kettlebell Bulgarian Split Squat',e:'',cat:'ארבע ראשי',sets:'3×8–12 לצד',rest:'90 שנ׳',lvl:'קשה',eq:'kb',
+    desc:'רגל אחורית על כיסא או ספה, הקטלבל צמוד לחזה, וירידה ישרה למטה על הרגל הקדמית. תרגיל הרגליים שמפיק הכי הרבה מקטלבל אחד, כי כל המשקל על רגל אחת.',
+    muscles:'ארבע ראשי, ישבן, מקרבים, שרירי איזון.',
+    tips:['יורדים ישר למטה, לא קדימה','רוב המשקל על הרגל הקדמית','גו בנטייה קלה קדימה','הברך האחורית יורדת בשליטה ולא נוחתת על הרצפה']},
+  kbReverseLunge:{name:'פסיעה אחורה עם קטלבל',en:'Kettlebell Reverse Lunge',e:'',cat:'כל הרגל',sets:'3×8–12 לצד',rest:'90 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'הקטלבל צמוד לחזה, צעד ארוך אחורה עד כריעה ודחיפה חזרה מהרגל הקדמית. עדין יותר לברכיים מפסיעה קדימה.',
+    muscles:'ארבע ראשי, ישבן, ירך אחורי, מקרבים.',
+    tips:['צעד ארוך אחורה','השוק הקדמית נשארת כמעט אנכית','הדחיפה חזרה מהרגל הקדמית, לא מהאחורית','הברך הקדמית לא קורסת פנימה']},
+  kbFloorPress:{name:'לחיצת חזה על הרצפה — קטלבל',en:'One-Arm Kettlebell Floor Press',e:'',cat:'חזה',sets:'4×8–12 לצד',rest:'75 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'שכיבה על הגב, הקטלבל ביד אחת ונשען על האמה, ולחיצה מעלה. את הקטלבל מרימים מהרצפה בשתי ידיים בגלגול מהצד, לא במשיכה ביד אחת.',
+    muscles:'שריר החזה הגדול, טריצפס, כתף קדמית.',
+    tips:['הזרוע בזווית של כ-45 מעלות מהגוף','פרק היד ישר, לא מקופל לאחור','עצירה קצרה כשהזרוע נוגעת ברצפה','מרימים ומניחים את הקטלבל בשתי ידיים']},
+  kbPress:{name:'לחיצת כתף עם קטלבל',en:'Kettlebell Overhead Press',e:'',cat:'כתפיים',sets:'4×5–8 לצד',rest:'90 שנ׳',lvl:'כבד',eq:'kb',
+    desc:'מעמידה, הקטלבל במנח הראק על האמה, ולחיצה ישרה מעל הראש ביד אחת. מביאים אותו לכתף בשתי ידיים, או בקלין למי ששולט בו.',
+    muscles:'דלתא קדמית ואמצעית, טריצפס, טרפז עליון, ליבה.',
+    tips:['ישבן ובטן מכווצים לפני כל חזרה','האמה אנכית לכל אורך הלחיצה','בסיום הזרוע ליד האוזן והמרפק נעול','לא נשענים אחורה ולא מרימים את הכתף לאוזן']},
+  kbHalfKneelPress:{name:'לחיצת כתף בחצי כריעה — קטלבל',en:'Half-Kneeling Kettlebell Press',e:'',cat:'כתפיים',sets:'3×6–10 לצד',rest:'75 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'ברך אחת על הרצפה, הקטלבל בצד של אותה ברך, ולחיצה מעל הראש. התנוחה לא מאפשרת להישען אחורה, ולכן זו הגרסה שבה נכון ללמוד את הלחיצה.',
+    muscles:'דלתא קדמית ואמצעית, טריצפס, אלכסונים, ישבן.',
+    tips:['מכווצים את הישבן בצד של הברך שעל הרצפה','הצלעות למטה, בלי קשת בגב','לוחצים ישר למעלה, בלי לנטות לצד','האמה אנכית והמרפק מתחת לקטלבל']},
+  kbPushPress:{name:'פוש פרס עם קטלבל',en:'Kettlebell Push Press',e:'',cat:'כתפיים',sets:'4×5–8 לצד',rest:'90 שנ׳',lvl:'כבד',eq:'kb',
+    desc:'כפיפת ברכיים קצרה ודחיפה מהרגליים שעוזרת לקטלבל לעלות מעל הראש. מאפשר לעבוד עם משקל שעוד כבד מדי ללחיצה רגילה, אחרי שהלחיצה הרגילה נעצרה.',
+    muscles:'דלתא, טריצפס, ארבע ראשי, ישבן.',
+    tips:['כפיפה קצרה ואנכית, העקבים על הרצפה','דוחפים מהרגליים ואז נועלים את המרפק','ההורדה חזרה לכתף איטית ובשליטה','הגו לא נוטה קדימה בכפיפה']},
+  kbRow:{name:'חתירת קטלבל ביד אחת',en:'One-Arm Kettlebell Row',e:'',cat:'גב עליון + עובי',sets:'4×8–12 לצד',rest:'75 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'יד אחת נשענת על כיסא או ספה, גב ישר, והקטלבל נמשך אל המותן. כשהמשקל נהיה קל, עוצרים שתי שניות למעלה בכל חזרה.',
+    muscles:'רחב גבי, מעוינים, טרפז אמצעי, כתף אחורית, דו ראשי.',
+    tips:['המרפק נמשך אל המותן, לא אל החזה','עצירה קצרה למעלה','הגו לא מסתובב עם המשיכה','ירידה איטית עד מתיחה מלאה']},
+  kbCurl:{name:'כפיפת מרפקים עם קטלבל',en:'Kettlebell Biceps Curl',e:'',cat:'בייסס',sets:'3×10–15',rest:'60 שנ׳',lvl:'בידוד',eq:'kb',
+    desc:'אחיזה בשתי ידיים בצדי הידית וכפיפת מרפקים עד החזה. כשהקטלבל כבד מדי לטווח החזרות, עומדים עם הגב צמוד לקיר ועושים רק את החזרות שיוצאות נקיות.',
+    muscles:'דו ראשי, ברכיאליס, אמות.',
+    tips:['המרפקים צמודים לצדי הגוף','בלי תנופה מהגב: פחות חזרות נקיות עדיפות','הירידה תמיד שלוש שניות','פרקי הידיים ישרים']},
+  kbTricepExt:{gate:true,name:'פשיטת מרפקים מעל הראש — קטלבל',en:'Kettlebell Overhead Triceps Extension',e:'',cat:'טריצפס',sets:'3×10–15',rest:'60 שנ׳',lvl:'בידוד',eq:'kb',
+    desc:'הקטלבל מוחזק בשתי ידיים מאחורי הראש, ומיישרים את המרפקים עד הסוף. מעמיס את הראש הארוך של הטריצפס במתיחה מלאה.',
+    muscles:'טריצפס, בעיקר הראש הארוך.',
+    tips:['המרפקים פונים קדימה, לא נפתחים לצדדים','הצלעות למטה, בלי קשת בגב','מתיחה מלאה למטה','קטלבל כבד מדי? מקצרים את הטווח או מחליפים לשכיבות סמיכה צרות']},
+  kbSuitcaseCarry:{name:'הליכת מזוודה עם קטלבל',en:'Kettlebell Suitcase Carry',e:'',cat:'אחיזה + ליבה',sets:'3×30–45 שנ׳ לצד',rest:'60 שנ׳',lvl:'בינוני',eq:'kb',
+    desc:'הליכה עם הקטלבל ביד אחת, כמו מזוודה, בלי לנטות לאף צד. אין מקום ללכת? עומדים במקום או צועדים במקום לאותו הזמן.',
+    muscles:'אלכסונים, מרובע המותניים, אחיזה, ישבן אמצעי.',
+    tips:['הכתפיים באותו גובה','לא נוטים אל הקטלבל ולא ממנו','צעדים קצרים ויציבים','היד הפנויה רפויה לצד הגוף']},
+  kbGetUp:{name:'קימה טורקית (גט-אפ)',en:'Turkish Get-Up',e:'',cat:'ליבה',sets:'3×1 לצד',rest:'75 שנ׳',lvl:'קשה',eq:'kb',prog:'density',
+    progNote:'אותו משקל ואותה מנוחה. מתקדמים בעצירה של שתי שניות בכל שלב, ורק כשכל החזרות חלקות עוברים לקטלבל כבד יותר',
+    bwOk:true,bwNote:'ממשיכים בלי משקל עד שכל השלבים חלקים. עוברים לקטלבל רק אם לוחצים אותו מעל הראש חמש פעמים ברצף',firstNote:'אימון ראשון: בלי משקל. לומדים את השלבים לפני שמרימים קטלבל',
+    desc:'משכיבה על הגב לעמידה וחזרה, כשהקטלבל נשאר מעל הכתף בזרוע ישרה. חזרה אחת לכל צד, לסירוגין. לומדים את השלבים בלי משקל או עם נעל על האגרוף.',
+    muscles:'מייצבי הכתף, ליבה, ישבן, ארבע ראשי.',
+    tips:['שבועיים ראשונים בלי משקל או עם נעל על האגרוף','עוברים לקטלבל רק אם לוחצים אותו מעל הראש חמש פעמים ברצף','העיניים על הקטלבל עד הכריעה, משם מבט קדימה','מתגלגלים אל המרפק, לא מתיישבים ישר','פרק יד, מרפק וכתף בקו אחד','אם הקטלבל בורח, משחררים אותו הצידה ולא מנסים להציל','צריך שני מטרים פנויים ורצפה שמותר להפיל עליה משקל']}
 };
 
 const EX_YT={
+  closePushup:'close grip push up triceps proper form tutorial',
+  kbDeadlift:'kettlebell deadlift proper form hip hinge tutorial',
+  kbSwing:'hardstyle kettlebell swing proper form tutorial hip hinge',
+  kbClean:'kettlebell clean proper form tutorial no forearm banging',
+  kbSingleLegRdl:'single leg kettlebell romanian deadlift proper form',
+  kbGobletSquat:'kettlebell goblet squat proper form tutorial',
+  kbSplitSquat:'kettlebell bulgarian split squat goblet proper form',
+  kbReverseLunge:'kettlebell goblet reverse lunge proper form',
+  kbFloorPress:'single arm kettlebell floor press proper form',
+  kbPress:'kettlebell overhead press strict proper form tutorial',
+  kbHalfKneelPress:'half kneeling kettlebell press proper form',
+  kbPushPress:'kettlebell push press proper form tutorial',
+  kbRow:'single arm kettlebell row proper form tutorial',
+  kbCurl:'kettlebell biceps curl horn grip proper form',
+  kbTricepExt:'kettlebell overhead triceps extension proper form',
+  kbSuitcaseCarry:'kettlebell suitcase carry proper form',
+  kbGetUp:'turkish get up step by step beginner tutorial',
   benchPress:'bench press proper form tutorial',
   inclineBench:'incline bench press form tutorial',
   cableFlye:'cable chest fly exercise tutorial form',
@@ -690,7 +789,28 @@ function anatomySVG(cat){
 }
 
 function _exMuscles(e){ return Array.isArray(e.muscles)?e.muscles.join(', '):(e.muscles||''); }
-function _exRest(e){ return typeof e.rest==='number'?(e.rest>=120?(e.rest/60).toFixed(e.rest%60?1:0)+' דק׳':e.rest+' שנ׳'):(e.rest||''); }
+/** A rest in words. Up to a minute and a half in seconds, whole minutes as
+    minutes, and anything between as m:ss — 105 seconds used to read "1.8 דק׳",
+    which nobody can set a clock to. */
+function _fmtSec(sec){
+  sec=Math.round(+sec||0);
+  if(sec<=90) return sec+' שנ׳';
+  if(sec%60===0) return (sec/60)+' דק׳';
+  return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' דק׳';
+}
+function _exRest(e){ return typeof e.rest==='number'?_fmtSec(e.rest):(e.rest||''); }
+/** "4×5–8 לצד" as HTML whose digits keep their order inside Hebrew text.
+    Left to the bidi algorithm, the scheme came out as "8–5×4" wherever the
+    surrounding element was right-to-left. */
+function _schemeHTML(s){
+  s=String(s||'');
+  const m=s.match(/^\s*([\d×xX–\-.:\s]*\d)(.*)$/);
+  if(!m) return _esc(s);
+  return '<bdi dir="ltr">'+_esc(m[1])+'</bdi>'+_esc(m[2]);
+}
+function _repsPh(key){ return _isTimed(key)?'שנ׳':'חז׳'; }
+/** Seconds, not reps: planks, holds and carries. */
+function _isTimed(key){ return /שנ׳|שניות/.test(String((EX[key]||{}).sets||'')); }
 function _exLvl(e){ const m={1:'קל',2:'בינוני',3:'כבד'}; return typeof e.lvl==='number'?(m[e.lvl]||'בינוני'):(e.lvl||''); }
 // _CAT_KEY indexes CAT_STYLE; _CAT_HE is what the user reads. These were
 // one map, and translating it silently broke every category lookup.
@@ -725,8 +845,8 @@ function openModal(key){
   const musEl=document.getElementById('m-muscles');
   musEl.innerHTML=anatomySVG(e.cat)+'<div class="m-mus-text">'+_esc(_exMuscles(e))+'</div>';
   document.getElementById('m-info').innerHTML=
-    `<div class="info-pill">סטים: <strong>${setsLabelToday(e)}</strong></div>
-     <div class="info-pill">מנוחה: <strong>${_exRest(e)}</strong></div>
+    `<div class="info-pill">סטים: <strong>${_schemeHTML(setsLabelFor(key))}</strong></div>
+     <div class="info-pill">מנוחה: <strong><bdi>${_esc(_restFor(key))}</bdi></strong></div>
      <div class="info-pill">עצימות: <strong>${_exLvl(e)}</strong></div>`;
   document.getElementById('m-tips').innerHTML=e.tips.map(t=>`<li><span class="m-tips-check">✓</span><span>${_esc(t)}</span></li>`).join('');
   // Demo video card
@@ -834,7 +954,7 @@ function _exItemHTML(key,ex){
       <span class="ex-dot ${_exGroup(ex)}"></span>
       <div class="ex-search-info">
         <div class="ex-search-name">${_esc(ex.name)}</div>
-        <div class="ex-search-meta">${_esc(_exCatLabel(ex))} · ${_esc(ex.sets||'')}</div>
+        <div class="ex-search-meta">${_esc(_exCatLabel(ex))} · ${_schemeHTML(ex.sets||'')}</div>
       </div>
     </div>`;
 }
@@ -1071,6 +1191,8 @@ function saveSettingsForm(){
   const freqWarn=workout_freq===7?'נשמר — אבל 7 ימים ברצף לא מומלץ, הגוף חייב מנוחה':'';
   const workout_location=document.getElementById('sf-workout-location')?.value||'gym';
   const home_equipment=document.getElementById('sf-home-equipment')?.value||'none';
+  const kb_weights=[...document.querySelectorAll('#sf-kb-weights .kbw-chip[aria-pressed="true"]')]
+    .map(b=>+b.dataset.kg).filter(Boolean);
   // The calories field is auto-filled from the form on every keystroke, so it
   // only counts as a manual target when it disagrees with what these very
   // values compute. Judging it against the stored profile instead would mark
@@ -1078,9 +1200,17 @@ function saveSettingsForm(){
   // Against .target, not .auto: .auto ignores the 1,200 floor, so every
   // profile small enough to be floored was marked as a manual override.
   const calories_manual=Math.abs(calories-calcNutrition({weight,height,age,gender,goal,activity}).target)>1;
+  const pullup_bar=document.getElementById('sf-pullup-bar')?.value==='no'?'no':'yes';
+  if(workout_location==='home'&&(home_equipment==='kb'||home_equipment==='kb_start')&&!kb_weights.length){
+    showToast('סמן אילו קטלבלים יש לך — התוכנית בונה את ההתקדמות לפיהם'); return;
+  }
   if(idx>=0){
-    users[idx]={...users[idx],name,weight,height,age,calories,calories_manual,goal,activity,workout_time,gender,meal_count,cholesterol,workout_freq,workout_split,workout_location,home_equipment};
+    const planBefore=String(_getPlanKey(users[idx]));
+    users[idx]={...users[idx],name,weight,height,age,calories,calories_manual,goal,activity,workout_time,gender,meal_count,cholesterol,workout_freq,workout_split,workout_location,home_equipment,kb_weights,pullup_bar};
     saveUsers(users);
+    // A new plan starts at its first week. The block anchor used to carry
+    // over, so switching in a deload week opened the new plan on its deload.
+    if(String(_getPlanKey(users[idx]))!==planBefore){ _store.removeItem(MESO_KEY); _mesoStart(); }
     renderUserList();
     renderNutritionPanel();
     applyUserConditions(users[idx]);
@@ -1254,7 +1384,7 @@ function showAlternatives(exKey, exName){
     + cands.map(k=>`
     <button class="alt-item alt-pick" onclick="applySwap('${exKey}','${k}',${dayIdx})">
       <div><div class="alt-item-name">${_esc(EX[k].name)}</div>
-      <div class="alt-item-tag">${_esc(EX[k].cat)} · ${_esc(setsLabelToday(EX[k]))} · ${_esc(_exRest(EX[k]))}</div></div>
+      <div class="alt-item-tag">${_esc(EX[k].cat)} · ${_schemeHTML(setsLabelToday(EX[k]))} · <bdi>${_esc(_exRest(EX[k]))}</bdi></div></div>
     </button>`).join('');
   _pushNav('alt');
   document.getElementById('alt-modal').classList.add('open');
@@ -1633,10 +1763,49 @@ function prefillSettingsForm(){
   if(since) since.textContent=planTenureText(u);
   const sfloc=document.getElementById('sf-workout-location'); if(sfloc) sfloc.value=u.workout_location||'gym';
   const sfeq=document.getElementById('sf-home-equipment'); if(sfeq) sfeq.value=u.home_equipment||'none';
-  const sfeqwrap=document.querySelector('.sf-homeeq-wrap');
-  if(sfeqwrap) sfeqwrap.style.display=(u.workout_location==='home')?'block':'none';
-
+  const sfbar=document.getElementById('sf-pullup-bar'); if(sfbar) sfbar.value=u.pullup_bar==='no'?'no':'yes';
+  const owned=new Set((Array.isArray(u.kb_weights)?u.kb_weights:[]).map(Number));
+  document.querySelectorAll('#sf-kb-weights .kbw-chip').forEach(b=>
+    b.setAttribute('aria-pressed',owned.has(+b.dataset.kg)?'true':'false'));
+  _syncHomeEq();
 }
+// The equipment question only exists at home, and the bell weights only for
+// kettlebells. One function decides both, so opening settings and changing
+// either select cannot disagree about what is on screen.
+function _syncHomeEq(){
+  const loc=document.getElementById('sf-workout-location')?.value||'gym';
+  const eq=document.getElementById('sf-home-equipment')?.value||'none';
+  const w=document.querySelector('.sf-homeeq-wrap');
+  if(w) w.style.display=loc==='home'?'block':'none';
+  const k=document.querySelector('.sf-kbw-wrap');
+  if(k) k.style.display=(loc==='home'&&(eq==='kb'||eq==='kb_start'))?'block':'none';
+  // Say so when the chosen frequency is more than the plan will schedule,
+  // rather than quietly showing three days to someone who asked for five.
+  // The frequency options name gym splits ("דחיפה/משיכה/רגליים"); at home the
+  // equipment decides the plan, so they say only how many sessions.
+  const fsel=document.getElementById('sf-workout-freq');
+  if(fsel) [...fsel.options].forEach(o=>{
+    if(o.dataset.gym==null) o.dataset.gym=o.textContent;
+    o.textContent=loc==='home'?o.value+'×/שבוע'+(o.value==='7'?' — לא מומלץ':''):o.dataset.gym;
+  });
+  const sw=document.querySelector('.sf-split-wrap');
+  if(sw){
+    const f=document.getElementById('sf-workout-freq')?.value;
+    sw.style.display=(loc!=='home'&&(f==='3'||f==='4'))?'block':'none';
+  }
+  const h=document.getElementById('sf-freq-hint');
+  if(h){
+    const freq=parseInt(document.getElementById('sf-workout-freq')?.value)||4;
+    const key=loc==='home'?_getPlanKey({workout_location:'home',home_equipment:eq}):null;
+    const cap=key&&WORKOUT_PLANS[key]?WORKOUT_PLANS[key].maxFreq:0;
+    h.hidden=!(cap&&freq>cap);
+    if(cap) h.textContent='התוכנית הביתית הזו מאמנת את כל הגוף בכל אימון, ולכן היא עד '+cap+' אימונים בשבוע עם יום מנוחה ביניהם. יופיעו '+cap+' אימונים.';
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('.kbw-chip');
+  if(b) b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+});
 
 // ─── Apply user-specific content visibility ───
 function applyUserConditions(u){
@@ -1674,6 +1843,27 @@ let _obMealCount=5;
 let _isNewUserFlow=false;
 let _obFreq=4;
 let _obSplit=null;
+// The wizard never asked where the lifter trains, so everyone who trains at
+// home was handed a gym plan and had to find the answer in settings.
+let _obLoc='gym';
+function selectObLoc(btn){
+  document.querySelectorAll('.ob-loc-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  _obLoc=btn.dataset.loc==='home'?'home':'gym';
+  _syncObHome();
+}
+function _syncObHome(){
+  const home=_obLoc==='home';
+  const eq=document.getElementById('ob-home-equipment')?.value||'none';
+  const w=document.getElementById('ob-home-wrap'); if(w) w.hidden=!home;
+  const k=document.getElementById('ob-kbw-wrap'); if(k) k.hidden=!(home&&(eq==='kb'||eq==='kb_start'));
+  const key=home?_getPlanKey({workout_location:'home',home_equipment:eq}):null;
+  const cap=key&&WORKOUT_PLANS[key]?WORKOUT_PLANS[key].maxFreq:0;
+  const h=document.getElementById('ob-freq-hint');
+  if(h){ h.hidden=!(cap&&_obFreq>cap);
+    if(cap) h.textContent='תוכנית הבית הזו מאמנת את כל הגוף בכל אימון, ולכן היא עד '+cap+' אימונים בשבוע. יופיעו '+cap+'.'; }
+  _updateSplitSelector();
+}
 
 function showOnboarding(){
   _obStep=1;_obGoal=null;_obActivity=null;
@@ -1686,7 +1876,11 @@ function showOnboarding(){
 }
 function showOnboardingForNew(){
   _isNewUserFlow=true;
-  _obMealCount=5; _obCholesterol=false; _obFreq=4; _obSplit=null;
+  _obMealCount=5; _obCholesterol=false; _obFreq=4; _obSplit=null; _obLoc='gym';
+  document.querySelectorAll('.ob-loc-btn').forEach(b=>b.classList.toggle('sel',b.dataset.loc==='gym'));
+  document.querySelectorAll('#ob-kb-weights .kbw-chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+  { const e=document.getElementById('ob-home-equipment'); if(e) e.value='none';
+    const b=document.getElementById('ob-pullup-bar'); if(b) b.value='yes'; }
   ['ob-name','ob-age','ob-weight','ob-height'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('ob-gender').value='m';
   document.getElementById('ob-workout-time').value='18:00';
@@ -1739,6 +1933,12 @@ function obNext(){
     if(!_obActivity){showToast('בחר רמת פעילות');return;}
     _obStep=4;
   } else if(_obStep===4){
+    const eq=document.getElementById('ob-home-equipment')?.value;
+    if(_obLoc==='home'&&(eq==='kb'||eq==='kb_start')&&!document.querySelector('#ob-kb-weights .kbw-chip[aria-pressed="true"]')){
+      showToast('סמן אילו קטלבלים יש לך — התוכנית בונה את ההתקדמות לפיהם');
+      document.getElementById('ob-kbw-wrap')?.scrollIntoView({block:'center',behavior:'smooth'});
+      return;
+    }
     obFinish();
     return;
   }
@@ -1749,7 +1949,7 @@ function obNext(){
   document.getElementById('ob-back').style.display='block';
   document.getElementById('ob-next').textContent=_obStep===4?'צור פרופיל ✓':'הבא ←';
   // Show/hide split selector in step 4
-  if(_obStep===4) _updateSplitSelector();
+  if(_obStep===4) _syncObHome();
 }
 function obBack(){
   if(_obStep<=1) return;
@@ -1767,7 +1967,7 @@ function selectObFreq(btn){
   _obFreq=parseInt(btn.dataset.freq);
   if(_obFreq!==3&&_obFreq!==4) _obSplit=null;
   if(_obFreq===7) showToast('7 ימים ברצף לא מומלץ — הגוף חייב מנוחה!');
-  _updateSplitSelector();
+  _syncObHome();
 }
 function selectObSplit(btn){
   document.querySelectorAll('.ob-split-btn').forEach(b=>b.classList.remove('sel'));
@@ -1777,7 +1977,8 @@ function selectObSplit(btn){
 function _updateSplitSelector(){
   const wrap=document.getElementById('ob-split-wrap');
   if(!wrap) return;
-  const show=_obFreq===3||_obFreq===4;
+  // Splits are gym plans; at home the equipment decides the plan.
+  const show=(_obFreq===3||_obFreq===4)&&_obLoc!=='home';
   wrap.style.display=show?'block':'none';
   const s3=document.getElementById('ob-split-3');
   const s4=document.getElementById('ob-split-4');
@@ -1812,7 +2013,14 @@ function obFinish(){
     meal_count:_obMealCount||5,
     workout_freq:_obFreq||4,
     workout_split:_obFreq===3?(_obSplit||'3abc'):_obFreq===4?(_obSplit||null):null,
+    workout_location:_obLoc,
   };
+  if(_obLoc==='home'){
+    user.home_equipment=document.getElementById('ob-home-equipment')?.value||'none';
+    user.pullup_bar=document.getElementById('ob-pullup-bar')?.value==='no'?'no':'yes';
+    user.kb_weights=[...document.querySelectorAll('#ob-kb-weights .kbw-chip[aria-pressed="true"]')]
+      .map(b=>+b.dataset.kg).filter(Boolean);
+  }
   const n=calcNutrition(user);
   user.calories=n.target;
   const users=getUsers();
@@ -1827,6 +2035,12 @@ function obFinish(){
   applySettings(getSettings());
   renderDashboardStats(user);
   prefillSettingsForm();
+  // The day panels are drawn once at load, for whoever was active then: a new
+  // profile kept the default gym plan on screen until the app was reopened.
+  try{
+    initTopbar(); renderAdaptivePanels(); injectSwapButtons(); injectSetLogRows();
+    initCheckboxes(); initTodayHero(); updateStreak();
+  }catch(e){}
   // Run full init if this was the first user
   if(!_isNewUserFlow){
     const dEl=document.getElementById('wl-date');
@@ -1892,7 +2106,8 @@ function getModalSetHistory(key){
 
 function renderSetLogInModal(key){
   const ex=EX[key]; if(!ex) return;
-  const nSets=setsToday(ex);
+  const _ss=_ssFor(key);
+  const nSets=_ss?roundsToday(_ss):setsToday(ex);   // a pair runs in rounds
   const history=getModalSetHistory(key);
   const last=history[0];
   const today=todayStr();
@@ -1901,14 +2116,14 @@ function renderSetLogInModal(key){
   let setRows='';
   for(let i=1;i<=nSets;i++){
     const prev=last?.sets?.[i-1];
-    const prevHint=prev&&prev.kg?`${prev.kg}×${prev.reps}`:'';
+    const prevHint=prev&&prev.kg?`${prev.kg}×${prev.reps}`:(prev&&prev.reps?String(prev.reps):'');
     const todayVal=last?.date===today&&prev;
     setRows+=`<div class="msl-set-row">
       <span class="msl-set-num">סט ${i}</span>
       <div class="msl-inputs">
-        <input class="msl-kg" id="msl-${key}-kg-${i}" type="number" min="0" step="0.5" placeholder="ק״ג" inputmode="decimal"${todayVal?` value="${prev.kg}"`:''}/>
+        <input class="msl-kg" id="msl-${key}-kg-${i}" type="number" min="0" step="0.5" placeholder="ק״ג" inputmode="decimal"${todayVal&&prev.kg?` value="${prev.kg}"`:''}/>
         <span class="msl-x">×</span>
-        <input class="msl-reps" id="msl-${key}-reps-${i}" type="number" min="0" step="1" placeholder="חז׳" inputmode="numeric"${todayVal?` value="${prev.reps}"`:''}/>
+        <input class="msl-reps" id="msl-${key}-reps-${i}" type="number" min="0" step="1" placeholder="${_repsPh(key)}" inputmode="numeric"${todayVal&&prev.reps?` value="${prev.reps}"`:''}/>
       </div>
       <span class="msl-prev-hint">${prevHint}</span>
     </div>`;
@@ -1920,7 +2135,7 @@ function renderSetLogInModal(key){
   if(past.length){
     const rows=past.map(s=>{
       const d=s.date.slice(5).replace('-','.');
-      const line=s.sets.map(st=>st.kg?`${st.kg}×${st.reps}`:'—').join(' · ');
+      const line=s.sets.map(st=>st.kg?`${st.kg}×${st.reps}`:(st.reps?String(st.reps):'—')).join(' · ');
       return `<div class="msl-hist-row"><span class="msl-hist-date">${d}</span><span class="msl-hist-data">${line}</span></div>`;
     }).join('');
     histHTML=`<div class="msl-history"><div class="msl-hist-label">אימונים קודמים</div>${rows}</div>`;
@@ -1931,7 +2146,7 @@ function renderSetLogInModal(key){
   section.innerHTML=`<div class="msl-section">
     <div class="msl-header">
       <span class="msl-title">רשום את האימון</span>
-      <span class="msl-subtitle">${setsLabelToday(ex)} · ${_exRest(ex)}</span>
+      <span class="msl-subtitle">${_schemeHTML(setsLabelFor(key))} · <bdi>${_esc(_restFor(key))}</bdi></span>
     </div>
     <div class="msl-sets">${setRows}</div>
     <button class="msl-save-btn" onclick="saveModalSetLog('${key}',${nSets})">✓ שמור אימון</button>
@@ -1956,7 +2171,10 @@ function saveModalSetLog(key,nSets){
     sets.push({kg,reps});
     if(kg>bestKg||(kg===bestKg&&reps>bestReps)){bestKg=kg;bestReps=reps;}
   }
-  if(!sets.some(s=>s.kg>0)){
+  // A push-up has no weight to type. Requiring one meant bodyweight lifts
+  // could not be logged from here either.
+  const bw=_noLoad(key);
+  if(!sets.some(s=>s.kg>0||(bw&&s.reps>0))){
     const msg=document.getElementById(`msl-saved-${key}`);
     if(msg){msg.textContent='הזן לפחות סט אחד';msg.className='msl-saved-msg msl-saved-err';}
     return;
@@ -1966,11 +2184,12 @@ function saveModalSetLog(key,nSets){
   const arr=all[key]||[];
   const today=todayStr();
   const filtered=arr.filter(s=>s.date!==today);
-  filtered.unshift({date:today,sets});
+  filtered.unshift(_sessionRec(today,sets));
   all[key]=filtered.slice(0,20);
   _safeSet(SETLOG_KEY,JSON.stringify(all));
+  try{ _refreshOnramp(); }catch(e){}
   // PR + elog
-  if(bestKg>0){
+  if(bestKg>0&&!_isTimed(key)){
     savePREntry(key,bestKg,bestReps);
     saveElogEntry(key,bestKg,bestReps);
     const orm=bestKg*(1+bestReps/30);
@@ -1983,7 +2202,10 @@ function saveModalSetLog(key,nSets){
   if(msg){
     const pr=(getPRs())[key];
     const isNew=pr&&bestKg>=pr.kg;
-    msg.textContent=isNew?`שיא חדש! ${bestKg}ק״ג × ${bestReps}`:`✓ נשמר — ${bestKg}ק״ג × ${bestReps}`;
+    const unit=_isTimed(key)?' שנ׳':'';
+    msg.textContent=isNew?`שיא חדש! ${bestKg}ק״ג × ${bestReps}`
+      :bestKg>0?`✓ נשמר — ${bestKg}ק״ג × ${bestReps}${unit}`
+      :`✓ נשמר — ${Math.max(...sets.map(s=>s.reps))}${unit||' חזרות'}`;
     msg.className='msl-saved-msg '+(isNew?'msl-saved-pr':'msl-saved-ok');
     if(isNew&&navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
     if(isNew){
@@ -2129,7 +2351,7 @@ const _SPLIT_EQUIV={'3ab':{4:'4ab'},'4ab':{3:'3ab'},'3abc':{4:'4'},'4':{3:'3abc'
 function _getPlanKey(u){
   if((u?.workout_location||'gym')==='home'){
     const eq=u?.home_equipment||'none';
-    return eq==='db'?'home_db4':eq==='band'?'home_band3':'home_bw3';
+    return eq==='db'?'home_db4':eq==='kb'?'home_kb3':eq==='kb_start'?'home_kb_start':eq==='band'?'home_band3':'home_bw3';
   }
   const freq=parseInt(u?.workout_freq)||4;
   // A split only means anything inside its own frequency. Onboarding let the
@@ -2144,15 +2366,20 @@ function _getPlanKey(u){
 // Returns the plan object, re-timed to the user's chosen frequency when the
 // stock plan's day count doesn't match it
 function _resolvePlan(u){
-  const plan=_applySwaps(WORKOUT_PLANS[_getPlanKey(u)],u);
+  const plan=_applyNoBar(_applySwaps(WORKOUT_PLANS[_getPlanKey(u)],u),u);
   if(!plan) return null;
   const dows=plan.dows||TRAIN_DAYS;
-  const freq=parseInt(u?.workout_freq)||dows.length;
+  let freq=parseInt(u?.workout_freq)||dows.length;
+  // A whole-body session needs a day off after it. Re-timed to four a week,
+  // these plans landed on consecutive days and trained every muscle again
+  // twenty-four hours later, so they stop at the frequency they were built for.
+  if(plan.maxFreq&&freq>plan.maxFreq) freq=plan.maxFreq;
   if(freq===dows.length||!DOWS_BY_FREQ[freq]) return plan;
   const nd=DOWS_BY_FREQ[freq];
   const HD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'];
   return {...plan,dows:nd,
-    schedule:nd.map((d,i)=>HD[d]+' '+(plan.days[i%plan.days.length].shortLabel||'')).join(' · ')+' — '+freq+' אימונים בשבוע'};
+    schedule:nd.map((d,i)=>HD[d]+' '+(plan.days[(i+_rotOffset(plan,nd.length))%plan.days.length].shortLabel||'')).join(' · ')+' — '+freq+' אימונים בשבוע'
+      +(nd.length<plan.days.length?' · האימונים מתחלפים משבוע לשבוע':'')};
 }
 
 // Returns train days (day-of-week indexes) for the user's active plan
@@ -2160,20 +2387,43 @@ function _getTrainDays(u){
   return _resolvePlan(u)?.dows||TRAIN_DAYS;
 }
 
-function computeStreak(){
+// The schedule a streak was earned on. When the training days change — a
+// settings change, or the update that stopped whole-body home plans at three
+// days — the streak earned so far is banked rather than re-read against days
+// that were never training days, which reset it to zero.
+const STREAK_SCHED_KEY='pf_streak_sched';
+function _streakRun(trainDays,since,carry,from){
   const log=getLog();
-  const trainDays=_getTrainDays(getActiveUser&&getActiveUser());
   let streak=0;
   const today=new Date();
-  for(let i=1;i<90;i++){
+  for(let i=from||0;i<120;i++){
     const d=new Date(today); d.setDate(today.getDate()-i);
-    const dow=d.getDay();
-    if(!trainDays.includes(dow)) continue;
     const ds=_dateKey(d);
+    if(since&&ds<since) return streak+(carry||0);
+    if(!trainDays.includes(d.getDay())) continue;
     if(log[ds]?.__complete) streak++;
+    else if(i===0) continue;          // today is not over; it can only add
     else break;
   }
   return streak;
+}
+function computeStreak(){
+  const u=getActiveUser&&getActiveUser();
+  const days=_getTrainDays(u);
+  const sig=days.join(','), uid=(u&&u.id)||'_';
+  let all={}; try{ all=JSON.parse(_store.getItem(STREAK_SCHED_KEY)||'{}')||{}; }catch(e){}
+  let rec=all[uid];
+  if(!rec||rec.sig!==sig){
+    let old=rec?rec.sig.split(',').map(Number):null;
+    if(!old){
+      const pl=WORKOUT_PLANS[_getPlanKey(u)], f=parseInt(u?.workout_freq)||0;
+      old=(pl&&pl.maxFreq&&f>pl.maxFreq&&DOWS_BY_FREQ[f])?DOWS_BY_FREQ[f]:days;
+    }
+    const carry=_streakRun(old,rec?rec.since:null,rec?rec.carry:0,1);
+    rec=all[uid]={sig,since:todayStr(),carry};
+    try{ _store.setItem(STREAK_SCHED_KEY,JSON.stringify(all)); }catch(e){}
+  }
+  return _streakRun(days,rec.since,rec.carry,0);
 }
 
 function getAchievementStats(){
@@ -2268,6 +2518,7 @@ function updateStreak(){
   renderWeeklySummary();
   const n=computeStreak();
   ['streak-num','streak-num2'].forEach(id=>{const el=document.getElementById(id);if(el){countUp(el,n);}});
+  { const un=document.getElementById('streak-unit'); if(un) un.textContent=n===1?'יום':'ימים'; }
   const msgs=[[0,0,'מתחילים'],[1,3,'התחלה טובה'],[4,7,'אחלה קצב'],[8,14,'מכונה'],[15,999,'אגדה']];
   const msg=(msgs.find(([lo,hi])=>n>=lo&&n<=hi)||msgs[0])[2];
   ['streak-msg','streak-msg2'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=msg;});
@@ -2381,6 +2632,8 @@ const DAY_CFG={
 // plan but 3ss by 15-31 minutes. This sums what the day actually prescribes.
 function _restSec(str){
   const s=String(str||'');
+  const clock=s.match(/(\d+):(\d{2})/);       // "1:45 דק׳", as _fmtSec writes it
+  if(clock) return +clock[1]*60+ +clock[2];
   const nums=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   if(!nums.length) return 75;
   const avg=nums.reduce((x,y)=>x+y,0)/nums.length;
@@ -2424,13 +2677,27 @@ function _setSec(ex){
   return reps*3+12;                          // ~3s a rep, plus getting in and out
 }
 
+/** With fewer sessions a week than the plan has days, the days rotate week by
+    week. Mapped by position alone, a two-a-week lifter on a three-day plan did
+    A and B for ever and never reached C. wk is for tests; the default is this
+    week, counted in whole weeks from a fixed Sunday. */
+function _rotOffset(plan,len,wk){
+  const n=((plan&&plan.days)||[]).length;
+  if(!len||len>=n) return 0;
+  if(wk==null){
+    const now=new Date(todayStr()+'T00:00:00'); now.setDate(now.getDate()-now.getDay());
+    wk=Math.round((now-new Date(2024,0,7))/864e5/7);
+  }
+  return ((wk*len)%n+n)%n;
+}
 function _buildDayCfg(u){
   const plan=_resolvePlan(u);
   if(!plan||!plan.days||!plan.days.length) return DAY_CFG;
   const dows=plan.dows||[0,1,3,4];
   const result={};
+  const off=_rotOffset(plan,dows.length);
   dows.forEach((dow,i)=>{
-    const day=plan.days[i%plan.days.length];
+    const day=plan.days[(i+off)%plan.days.length];
     const n=day.exercises?day.exercises.length:6;
     const mins=estimateMinutes(day);
     result[dow]={
@@ -2553,7 +2820,7 @@ function initTodayHero(){
   Object.entries(activeDayCfg).forEach(([dow,cfg])=>{DAY_PANEL[parseInt(dow)]=cfg.panel;});
   const totalWorkoutDays=Object.keys(activeDayCfg).length;
   const now=new Date();
-  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const mon=new Date(now);mon.setDate(now.getDate()-now.getDay());   // Sunday: the strip starts there
   let weekDone=0;
   document.querySelectorAll('.week-bar .day-cell').forEach((c,i)=>{
     c.classList.toggle('active-day',i===d);
@@ -3022,7 +3289,7 @@ function saveSetLog(key,nSets){
   // Save in new format {date, sets} — compatible with saveModalSetLog
   const all=_getJSON(SETLOG_KEY,{});
   const arr=(all[key]||[]).filter(s=>s.date&&s.date!==todayStr());
-  arr.unshift({date:todayStr(),sets});
+  arr.unshift(_sessionRec(todayStr(),sets));
   all[key]=arr.slice(0,20);
   _safeSet(SETLOG_KEY,JSON.stringify(all));
   // PR detection — match modal path so both routes give identical outcomes
@@ -3117,6 +3384,10 @@ function _parseRepRange(setsStr){
 /** @param {string} exKey @returns {{icon:string,msg:string,type:string}|null} */
 function getCoachTip(exKey){
   const ex=EX[exKey]; if(!ex) return null;
+  // Every line below is plate advice — "+2.5 kg", "stagnation, change the
+  // exercise" — and a swing held at 5×10 for a month is the plan working.
+  // The kettlebell target card carries its own reason.
+  if(ex.eq==='kb') return null;
   const hist=(getElog()[exKey]||[]).slice(0,5);
   if(hist.length<2) return null;
   const range=_parseRepRange(ex.sets);
@@ -3301,6 +3572,12 @@ function elogAdjust(key,delta){
   const el=document.getElementById('elog-kg-'+key);
   if(!el) return;
   const cur=parseFloat(el.value)||0;
+  // A bell moves to the next size, not by 2.5 kg.
+  if(EX[key]&&EX[key].eq==='kb'){
+    const to=delta>0?KB_LADDER.find(w=>w>cur):KB_LADDER.slice().reverse().find(w=>w<cur);
+    el.value=to!=null?to:(delta>0?cur+4:0);
+    return;
+  }
   el.value=Math.max(0,(cur+delta)).toFixed(1).replace('.0','');
 }
 
@@ -4086,7 +4363,7 @@ function startGymMode(panelName,label,color){
   };}).filter(e=>e.name&&e.sets);
   _gymExercises=_groupGymSupersets(_gymExercises,panelName);
   if(!_gymExercises.length){ showToast('לא נמצאו תרגילים'); return; }
-  _gymIdx=0; _gymColor=color.trim(); _gymLabel=label;
+  _gymIdx=0; _gymColor=color.trim(); _gymLabel=label; _gymManualRest={};
   const badge=document.getElementById('gym-badge');
   if(badge){badge.textContent=label;badge.style.color=_gymColor;badge.style.borderColor=_gymColor;}
   renderGymExercise();
@@ -4136,14 +4413,16 @@ function _renderGymPair(p){
   // Now each half of the pair gets its own target, because a non-competing
   // pair shares no muscle and has no reason to stall or advance together.
   const pa=p.a.key?prescribe(p.a.key):null, pb=p.b.key?prescribe(p.b.key):null;
+  const sv={a:_todaySets(p.a.key),b:_todaySets(p.b.key)};
   const side=(e,r,s,rx)=>{
     const done=log[today]?.[e.name]?.[r]||false;
+    const v=sv[s][r]||null;
     return `<div class="gym-pair-side${done?' done':''}" id="gym-p-${r}-${s}">
       <div class="gym-pair-nm">${_esc(e.name)}</div>
       <div class="gym-sr-inputs">
-        <input class="gym-sr-kg" id="gym-p-kg-${r}-${s}" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${rx&&rx.kg?rx.kg:'ק״ג'}" ${done?'disabled':''}/>
+        <input class="gym-sr-kg" id="gym-p-kg-${r}-${s}" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${rx&&rx.kg?rx.kg:'ק״ג'}" value="${v&&v.kg?v.kg:''}" ${done?'disabled':''}/>
         <span class="gym-sr-x">×</span>
-        <input class="gym-sr-reps" id="gym-p-reps-${r}-${s}" type="number" inputmode="numeric" min="1" max="50" placeholder="${rx&&rx.mode==='reps'?rx.repLow:'חז׳'}" ${done?'disabled':''}/>
+        <input class="gym-sr-reps" id="gym-p-reps-${r}-${s}" type="number" inputmode="numeric" min="1" max="${_isTimed(e.key)?600:50}" placeholder="${rx&&rx.mode==='reps'?rx.repLow:_repsPh(e.key)}" value="${v&&v.reps?v.reps:''}" ${done?'disabled':''}/>
       </div>
       <button class="gym-check${done?' done':''}" id="gym-p-chk-${r}-${s}" onclick="gymPairCheck(${r},'${s}')">${done?'✓':''}</button>
     </div>`;
@@ -4157,10 +4436,10 @@ function _renderGymPair(p){
       ${side(p.b,r,'b',pb)}
     </div>`).join('');
   return `
-    <div class="gym-counter">זוג ${_gymIdx+1} מתוך ${_gymExercises.length}</div>
-    <div class="gym-ss">${nRounds} סבבים ברצף · מנוחה ${p.restBetween>=60?(p.restBetween%60?(p.restBetween/60).toFixed(1):p.restBetween/60)+' דק׳':p.restBetween+' שנ׳'}${p.note?` <button class="ss-why" aria-label="למה" onclick="this.closest('.gym-body').querySelector('.gym-pair-note').hidden=!this.closest('.gym-body').querySelector('.gym-pair-note').hidden">?</button>`:''}</div>
+    <div class="gym-counter">שלב ${_gymIdx+1} מתוך ${_gymExercises.length} · זוג</div>
+    <div class="gym-ss">${nRounds} סבבים ברצף · מנוחה <bdi>${_fmtSec(p.restBetween)}</bdi>${p.note?` <button class="ss-why" aria-label="למה" onclick="this.closest('.gym-body').querySelector('.gym-pair-note').hidden=!this.closest('.gym-body').querySelector('.gym-pair-note').hidden">?</button>`:''}</div>
     <div class="gym-name gym-name-pair" style="color:${_gymColor}">${_esc(p.a.name)} + ${_esc(p.b.name)}</div>
-    <div class="gym-sets-label">${setsLabelToday(p.a)} / ${setsLabelToday(p.b)}</div>
+    <div class="gym-sets-label">${[p.a,p.b].map(e=>'<span class="gsl-part">'+_schemeHTML(_roundsLabel(nRounds,e))+'</span>').join('<span class="gsl-sep">/</span>')}</div>
     ${[[p.a,pa],[p.b,pb]].filter(x=>x[1]).map(([e,rx])=>`
       <div class="gym-target gym-target-pair gym-target-${rx.state}">
         <div class="gym-target-top">
@@ -4168,6 +4447,7 @@ function _renderGymPair(p){
           <span class="gym-target-val">${prescriptionHTML(rx)}</span>
         </div>
         <div class="gym-target-why">${_esc(rx.reason)}</div>
+        ${_kbGoalHTML(rx)}
       </div>`).join('')}
     ${p.note?`<div class="gym-pair-note" hidden>${_esc(p.note)}</div>`:''}
     <div class="gym-pair-rounds">${rounds}</div>`;
@@ -4184,8 +4464,9 @@ function gymPairCheck(r,s){
   if(btn.classList.contains('done')){         // untick
     btn.classList.remove('done'); btn.textContent=''; btn.style.background='';
     row?.classList.remove('done');
-    row?.querySelectorAll('input').forEach(i=>i.disabled=false);
+    row?.querySelectorAll('input').forEach(i=>{ i.disabled=false; i.value=''; });
     if(l[today]?.[ex.name]) { delete l[today][ex.name][r]; saveLog(l); }
+    try{ _saveGymExToSetlog(true,true); }catch(e){}
     return;
   }
   const kg=parseFloat(document.getElementById(`gym-p-kg-${r}-${s}`)?.value)||0;
@@ -4194,11 +4475,15 @@ function gymPairCheck(r,s){
   row?.classList.add('done');
   row?.querySelectorAll('input').forEach(i=>i.disabled=true);
   if(navigator.vibrate) navigator.vibrate(30);
-  if(ex.key&&kg>0&&reps>0){ saveElogEntry(ex.key,kg,reps); showToast(kg+'ק"ג × '+reps+' ✓'); }
+  if(ex.key&&kg>0&&reps>0){
+    if(_isTimed(ex.key)) showToast(kg+' ק״ג × '+reps+' שנ׳ ✓');
+    else { saveElogEntry(ex.key,kg,reps); showToast(kg+'ק"ג × '+reps+' ✓'); }
+  }
   if(!l[today]) l[today]={}; if(!l[today][ex.name]) l[today][ex.name]={};
   l[today][ex.name][r]=true; saveLog(l);
+  try{ _saveGymExToSetlog(false,true); }catch(e){}
   // within-pair transition is short; the real rest comes after the round closes
-  gymPickTimer(s==='a'?p.restWithin:p.restBetween);
+  gymPickTimer(s==='a'?p.restWithin:(_gymManualRest[_gymIdx]||p.restBetween),true);
   if(_tempoOn) speakTempo();
 }
 
@@ -4241,6 +4526,7 @@ function _loadStep(ex){
   const eq=ex?.eq||'';
   if(eq==='none'||eq==='band') return 0;          // no external load to add
   if(eq==='db') return 2;                          // one dumbbell jump, the pair
+  if(eq==='kb') return 4;                          // the next bell; see _prescribeKb
   if(_isLowerBody(ex)) return _isHeavyCompound(ex)?5:2.5;
   return 2.5;
 }
@@ -4249,7 +4535,12 @@ function _loadStep(ex){
 function _repRange(ex){
   const s=String(ex?.sets||'');
   if(/כישלון/.test(s)) return {min:0,max:0,mode:'amrap'};
-  if(/שנ׳|שניות/.test(s)) return {min:0,max:0,mode:'time'};
+  if(/שנ׳|שניות/.test(s)){
+    // The seconds are kept so the target can name them; min and max stay 0
+    // because nothing that reads a rep range may mistake these for reps.
+    const t=s.match(/[×xX]\s*(\d+)(?:\s*[–\-]\s*(\d+))?/);
+    return {min:0,max:0,mode:'time',secLow:t?+t[1]:0,secHigh:t?+(t[2]||t[1]):0};
+  }
   const m=s.match(/\d+\s*[×xX]\s*(\d+)(?:\s*[–\-]\s*(\d+))?/);
   if(!m) return {min:8,max:12,mode:'reps'};
   return {min:+m[1],max:+(m[2]||m[1]),mode:'reps'};
@@ -4268,10 +4559,14 @@ function _history(key){
 /** Sets that count: a warm-up at a much lighter load should not veto a
     progression, so anything under 80% of the session's top load is ignored. */
 function _workingSets(entry){
-  const sets=(entry&&entry.sets||[]).filter(s=>+s.kg>0&&+s.reps>0);
-  if(!sets.length) return [];
-  const top=Math.max(...sets.map(s=>+s.kg));
-  return sets.filter(s=>+s.kg>=top*0.8);
+  const done=(entry&&entry.sets||[]).filter(s=>+s.reps>0&&+s.kg>=0);
+  if(!done.length) return [];
+  const top=Math.max(...done.map(s=>+s.kg||0));
+  // A push-up has no load, so its sets are logged at zero and used to be
+  // thrown away here — the engine then said "no data" before every session,
+  // for ever. With nothing on the bar, every set that was done is a working set.
+  if(top<=0) return done;
+  return done.filter(s=>+s.kg>0&&+s.kg>=top*0.8);
 }
 
 /**
@@ -4285,20 +4580,38 @@ function prescribe(exKey){
   const sets=_plannedSets(ex);
   const base={repLow:range.min,repHigh:range.max,mode:range.mode,sets};
   if(range.mode!=='reps')
-    return Object.assign({},base,{kg:null,state:'asis',reason:'בצע לפי הזמן שנקבע'});
+    return Object.assign({},base,{kg:null,state:'asis',secLow:range.secLow||0,secHigh:range.secHigh||0,
+      reason:range.mode==='time'
+        ?'עוצרים כשהטכניקה נשברת, גם אם הזמן לא נגמר. כשכל הסטים מגיעים לראש הטווח, מקשים: יותר משקל או גרסה קשה יותר'
+        :'עד חזרה אחת לפני כישלון, בטכניקה נקייה'});
 
   const hist=_history(exKey);
-  if(!hist.length)
+  if(!hist.length){
+    // "Find a weight you can stop three short with" assumes a rack to choose
+    // from. A kettlebell lifter has the one bell, and for the get-up the
+    // right first load is none at all.
+    if(ex.eq==='kb')
+      return Object.assign({},base,ex.rampReps?{repLow:ex.rampReps,repHigh:ex.rampReps}:{},{kg:null,state:'calibrate',
+        reason:ex.firstNote||(ex.prog==='density'?'אימון ראשון — חזרות נקיות ורחוק מכישלון'
+          :'אימון ראשון עם הקטלבל שלך — עוצרים כשנשארות שתיים עד שלוש חזרות נקיות')});
     return Object.assign({},base,{kg:null,state:'calibrate',
-      reason:'סט היכרות — מצא משקל שאפשר לעצור איתו עם 3 בבנק'});
+      reason:_loadStep(ex)?'סט היכרות — מצא משקל שאפשר לעצור איתו עם 3 בבנק'
+        :'אימון ראשון — עוצרים כשנשארות שתיים עד שלוש חזרות נקיות'});
+  }
 
   // The heaviest load in recent history where every working set reached the top
   // of the range: a load this trainee has already beaten. Dropping below it is
   // never the right answer — the first sessions after a load rise sit under the
   // range by arithmetic, not by failure.
+  // A loaded lift logged once without a weight is a slip of the thumb, not a
+  // session at zero. Since bodyweight sets began to count, such a record would
+  // have become "last time" and stripped the load from the target, or sent it
+  // to minus 2.5 kg on a stall. It only speaks when no session ever had a load.
+  const everLoaded=hist.some(h=>((h&&h.sets)||[]).some(x=>+x.kg>0));
+  const W=h=>{ const w=_workingSets(h); return everLoaded&&w.length&&!w.some(x=>+x.kg>0)?[]:w; };
   let cleared=0;
   for(const h of hist.slice(0,10)){
-    const ws=_workingSets(h);
+    const ws=W(h);
     if(ws.length&&ws.every(s=>+s.reps>=range.max))
       cleared=Math.max(cleared,Math.max(...ws.map(s=>+s.kg)));
   }
@@ -4311,17 +4624,21 @@ function prescribe(exKey){
   // reason: it should not erase what came before it.
   let at=0;
   while(at<hist.length-1){
-    const ws=_workingSets(hist[at]);
+    const ws=W(hist[at]);
     if(ws.length&&!(cleared&&Math.max(...ws.map(s=>+s.kg))<=cleared*0.7)) break;
     at++;
   }
 
-  const last=_workingSets(hist[at]);
+  const last=W(hist[at]);
   if(!last.length)
     return Object.assign({},base,{kg:null,state:'calibrate',reason:'אין נתונים מהאימון האחרון'});
 
   const load=Math.max(...last.map(s=>+s.kg));
-  const step=_loadStep(ex);
+  const step=load>0?_loadStep(ex):0;      // nothing on the bar, nothing to add or cut
+
+  // Kettlebells leave the plate arithmetic here. Everything below assumes the
+  // load can move by a few percent in either direction; a bell cannot.
+  if(ex.eq==='kb') return _prescribeKb(ex,base,range,hist,cleared);
 
   // The other half of the deload's own promise. setsToday already halves the
   // sets; this reduces the load, which nothing did. Without it the week whose note
@@ -4329,6 +4646,8 @@ function prescribe(exKey){
   // and once the load jump was unblocked it was prescribing a personal best.
   const wv=_todayWave();
   if(wv&&wv.label==='דילואד'){
+    if(load<=0) return Object.assign({},base,{kg:null,repHigh:range.min,state:'deload',
+      reason:'שבוע דילואד — חצי מהסטים ותחתית טווח החזרות. ההתאוששות היא האימון'});
     const dl=step?Math.max(step,Math.round(load*0.6/step)*step):+(load*0.6).toFixed(1);
     return Object.assign({},base,{kg:dl,state:'deload',
       reason:'שבוע דילואד — 60% מהמשקל וחצי מהסטים. ההתאוששות היא האימון'});
@@ -4342,7 +4661,7 @@ function prescribe(exKey){
 
   // two sessions in a row where the first working set missed the bottom of
   // the range is the app's own stated rule for backing off
-  const prev=_workingSets(hist[at+1]||{});
+  const prev=W(hist[at+1]||{});
   const prevLoad=prev.length?Math.max(...prev.map(s=>+s.kg)):0;
   const failedNow=+last[0].reps<range.min;
   // Only a real stall counts. Landing under the range is the normal first
@@ -4353,6 +4672,8 @@ function prescribe(exKey){
     &&prevLoad>=load&&+last[0].reps<=+prev[0].reps;
   const building=cleared>0&&load>cleared;
   if(failedNow&&failedBefore&&!building){
+    if(load<=0) return Object.assign({},base,{kg:null,state:'hold',
+      reason:'מתחת לטווח פעמיים — עוברים לגרסה קלה יותר מרשימת ההחלפות ובונים שם חזרות'});
     const cut=step?Math.max(step,Math.round(load*0.1/step)*step):0;
     return Object.assign({},base,{kg:+(load-cut).toFixed(1),state:'backoff',
       reason:'שני אימונים מתחת לטווח — יורדים 10% ובונים מחדש'});
@@ -4392,10 +4713,186 @@ function prescribe(exKey){
     reason:'אותו משקל — נצח את '+total+' החזרות של הפעם הקודמת'});
 }
 
+// ─── Kettlebell progression ──────────────────────────────────────────────────
+// Three things a bell cannot do that the engine above relies on: step up by a
+// few percent (16 → 20 kg is +25%), step down by 10% for a backoff, and drop
+// to 60% for a deload — the lifter may own exactly one bell. So the order is
+// reps first, and the next bell only once the reps on this one predict that
+// it can actually be lifted; a deload keeps the bell and halves the sets; and
+// nothing here ever names a bell the lifter has not said they own.
+
+// The sizes kettlebells are actually sold in. Below 12 kg they come in twos.
+const KB_LADDER=[4,6,8,10,12,16,20,24,28,32];
+/** The bells this lifter owns, ascending. Empty means they never said. */
+function _kbOwned(u){
+  const a=(u&&Array.isArray(u.kb_weights))?u.kb_weights:[];
+  return a.map(Number).filter(x=>x>0).sort((x,y)=>x-y);
+}
+/** The next bell up: the next one they own, or the next size on the shelf
+    when they have not listed any. null means nothing heavier to go to. */
+function _kbNext(load,u){
+  const own=_kbOwned(u);
+  if(own.length) return own.find(w=>w>load)||null;
+  return KB_LADDER.find(w=>w>load)||load+4;
+}
+function _kbPrev(load,u){
+  return _kbOwned(u).slice().reverse().find(w=>w<load)||null;
+}
+/** A size sold strictly between two bells, if there is one. */
+function _kbBetween(load,next){ return KB_LADDER.find(w=>w>load&&w<next)||null; }
+/**
+ * Reps to reach on the first set of this bell before the next one is worth
+ * picking up. Epley both ways: the reps here imply a 1RM, and that 1RM has to
+ * leave clean reps at the heavier bell — two under the bottom of the range,
+ * never fewer than four, because Epley flatters a 1RM estimated from fifteen
+ * reps and a press is the wrong place to find that out.
+ *
+ * null when no number of reps earns it. Past twenty, reps stop predicting
+ * strength at all: twenty presses with 8 kg estimate a 13 kg max, and an
+ * earlier version of this capped the bar at twenty and sent that lifter
+ * overhead with 16. A gap that wide is closed by a bell in between.
+ */
+function _kbOwnReps(load,next,range){
+  const land=Math.max(4,range.min-2);
+  const need=Math.ceil(30*((next/load)*(1+land/30)-1));
+  if(need>20) return null;
+  return Math.max(range.max+2,need);
+}
+function _prescribeKb(ex,base,range,hist,cleared){
+  let u=null; try{ u=getActiveUser(); }catch(e){}
+  const out=o=>Object.assign({},base,o);
+  const density=ex.prog==='density';
+  const own=_kbOwned(u);
+
+  // Which session is the baseline. A deload cannot be told from a working
+  // week by its load here — the bell is the same — so the session carries a
+  // flag (_sessionRec) and is skipped; otherwise two easy sets of five become
+  // "last time", and a bell earned in week 3 has to be earned again in week 5.
+  const usable=h=>_workingSets(h).length>0;
+  let at=hist.findIndex(h=>!h.deload&&usable(h));
+  if(at<0) at=hist.findIndex(usable);
+  if(at<0) return out({kg:null,state:'calibrate',reason:'אין נתונים מהאימון האחרון'});
+  const sess=_workingSets(hist[at]);
+  let load=Math.max(...sess.map(s=>+s.kg));
+  // Sessions done without a bell, as the get-up is taught. Nothing here may
+  // hand over a bell on the strength of that; the lifter picks it up by
+  // logging it.
+  if(load<=0) return out({kg:null,state:'beat',reason:ex.bwNote||ex.firstNote||'ממשיכים בלי משקל עד שכל חזרה חלקה'});
+  // The settings promise only bells the lifter marked. A logged weight that is
+  // not one of them falls back to the heaviest owned bell at or under it.
+  if(own.length&&!own.includes(load))
+    load=own.slice().reverse().find(w=>w<=load)||own[0];
+  // Only the sets done with this bell speak for it. The plates' 80% rule lets
+  // a 16 into a session topped by a 20, and three sets of twelve with the 16
+  // would then earn the 24.
+  const last=sess.filter(s=>+s.kg===load);
+
+  const wv=_todayWave();
+  if(wv&&wv.label==='דילואד'){
+    if(density) return out({kg:load,state:'deload',
+      reason:'שבוע דילואד — אותו קטלבל וחצי מהסטים. המשקל נשאר, העומס יורד'});
+    return out({kg:load,repHigh:range.min,state:'deload',
+      reason:'שבוע דילואד — אותו קטלבל, חצי מהסטים ותחתית טווח החזרות. המשקל נשאר, העומס יורד'});
+  }
+  // Swings, cleans and get-ups are never taken to failure, so adding reps is
+  // the wrong lever, and each has its own right one — a get-up must never be
+  // rushed with a bell over the face. The lifter moves up by logging the
+  // heavier bell; the engine follows what was logged.
+  if(density){
+    // One session of five-rep sets does not teach a swing. The short sets
+    // stay for the first few sessions, and the target says five, not ten.
+    if(ex.ramp&&hist.filter(usable).length<ex.ramp)
+      return out({kg:load,repLow:ex.rampReps,repHigh:ex.rampReps,state:'beat',reason:ex.firstNote||''});
+    return out({kg:load,state:'beat',reason:ex.progNote||'אותו משקל וחזרות נקיות, לא עד כישלון'});
+  }
+  if(!last.length)
+    return out({kg:load,state:'hold',reason:'ממשיכים עם הקטלבל שסימנת בהגדרות — סוגרים איתו את טווח החזרות'});
+
+  const next=_kbNext(load,u);
+  const bar=next?_kbOwnReps(load,next,range):null;
+  const allTop=last.every(s=>+s.reps>=range.max);
+  const anyBelow=last.some(s=>+s.reps<range.min);
+  // The first set carries the bar; the rest only have to hold the top of the
+  // range. Asking every set of a press for thirteen is stricter than any
+  // coach is, and fatigue across four sets says nothing about set one.
+  // One long set is not a session: the bar is earned across the sets the
+  // plan asks for, or a single set of thirteen would send the next bell overhead.
+  const earned=bar!=null&&allTop&&last.length>=Math.min(3,base.sets||3)&&+last[0].reps>=bar;
+  // Kilograms cannot show progress between bells, so the first set does:
+  // how many of the reps that earn the next bell are already there.
+  const goal=(next&&bar!=null)?{next,bar,have:Math.min(bar,+last[0].reps)}:null;
+
+  // The same stall test as the plates: two sessions under the range with no
+  // rep gained, and not merely the first weeks on a heavier bell.
+  const pi=hist.findIndex((h,i)=>i>at&&!h.deload&&usable(h));
+  const prev=pi<0?[]:_workingSets(hist[pi]);
+  const prevLoad=prev.length?Math.max(...prev.map(s=>+s.kg)):0;
+  const stalled=+last[0].reps<range.min&&prev.length&&+prev[0].reps<range.min
+    &&prevLoad>=load&&+last[0].reps<=+prev[0].reps;
+  // The two-session rule stands aside after a rise on purpose, and that left
+  // no way back at all: three sessions on this bell, none in the range and
+  // none gaining a rep, means it came too early.
+  const runs=[];
+  for(const h of hist.slice(at)){
+    if(h.deload||!usable(h)) continue;
+    const w=_workingSets(h).filter(x=>+x.kg===load);
+    if(!w.length) break;
+    runs.push(+w[0].reps);
+    if(runs.length===3) break;
+  }
+  if(runs.length===3&&runs.every(r=>r<range.min)&&runs[0]<=runs[2]){
+    const lower=_kbPrev(load,u);
+    if(lower) return out({kg:lower,state:'backoff',
+      reason:'שלושה אימונים בלי התקדמות — חוזרים לקטלבל הקודם, מוסיפים שם עוד שתי חזרות ומנסים שוב'});
+  }
+  if(stalled&&!(cleared>0&&load>cleared)){
+    const lower=_kbPrev(load,u);
+    if(lower) return out({kg:lower,state:'backoff',
+      reason:'שני אימונים מתחת לטווח — חוזרים לקטלבל הקל יותר ובונים חזרות'});
+    return out({kg:load,state:'hold',
+      reason:'מתחת לטווח פעמיים — הקטלבל כבד מדי לתרגיל הזה כרגע. מחליפים לגרסה קלה יותר מרשימת ההחלפות ובונים שם כוח'});
+  }
+  if(earned)
+    return out({kg:next,state:'up',
+      reason:'אפשר לעלות לקטלבל הבא. בהתחלה החזרות ירדו מתחת לטווח, וזה תקין'});
+  if(allTop){
+    const pct=next?Math.round((next/load-1)*100):0;
+    const between=next?_kbBetween(load,next):null;
+    const why=!next?'אין לך קטלבל כבד יותר — מוסיפים חזרות, מאטים את הירידה לשלוש שניות, או עוברים לגרסה קשה יותר מרשימת ההחלפות'
+      :bar!=null?'הקטלבל הבא כבד ב-'+pct+'% — מגיעים ל-'+bar+' חזרות בסט הראשון לפני שמחליפים'
+      :'הקטלבל הבא כבד ב-'+pct+'%, קפיצה גדולה מדי לחזרות בלבד — מוסיפים חזרות ומאטים את הירידה'
+        +(between?'. קטלבל של '+between+' ק״ג יגשר על הפער':'');
+    return out({kg:load,repHigh:bar!=null?bar:Math.min(20,range.max+4),state:'addreps',reason:why,goal});
+  }
+  if(anyBelow)
+    return out({kg:load,state:'hold',reason:'החזק את המשקל — סגור את הטווח בכל הסטים',goal});
+  const total=last.reduce((s,x)=>s+(+x.reps),0);
+  return out({kg:load,state:'beat',reason:'אותו משקל — נצח את '+total+' החזרות של הפעם הקודמת',goal});
+}
+function _kbGoalHTML(rx){
+  const g=rx&&rx.goal; if(!g) return '';
+  const pct=Math.max(4,Math.min(100,Math.round(g.have/g.bar*100)));
+  return `<div class="kb-goal"><div class="kb-goal-txt">בדרך ל-<bdi dir="ltr">${g.next}</bdi> ק״ג: <bdi dir="ltr">${g.have}</bdi> מתוך <bdi dir="ltr">${g.bar}</bdi> חזרות בסט הראשון</div>
+    <div class="kb-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.bar}" aria-valuenow="${g.have}"><span style="width:${pct}%"></span></div></div>`;
+}
+/** A logged session, marked when it was a deload so nothing mistakes it for a
+    working week. Only the kettlebell engine needs the flag today: with plates
+    the lighter load gives the deload away. */
+function _sessionRec(date,sets){
+  const r={date,sets};
+  const wv=_todayWave();
+  if(wv&&wv.label==='דילואד') r.deload=true;
+  return r;
+}
+
 /** The target as ordered elements, so bidi has nothing to resolve. */
 function prescriptionHTML(p){
   if(!p) return '';
-  if(p.mode==='time') return '<span class="rx-word">לפי זמן</span>';
+  if(p.mode==='time'){
+    if(!p.secHigh) return '<span class="rx-word">לפי זמן</span>';
+    const t=p.secLow===p.secHigh?String(p.secHigh):p.secLow+'–'+p.secHigh;
+    return `<span class="rx-reps"><bdi dir="ltr">${t}</bdi> שנ׳</span>`;
+  }
   if(p.mode==='amrap') return '<span class="rx-word">עד כישלון</span>';
   const reps=p.repLow===p.repHigh?String(p.repLow):p.repLow+'–'+p.repHigh;
   return (p.kg?`<span class="rx-kg"><bdi dir="ltr">${p.kg}</bdi> ק״ג</span><span class="rx-x">×</span>`:'')
@@ -4428,7 +4925,9 @@ function currentWave(plan){
   if(!w||!w.length) return null;
   const start=new Date(_mesoStart()+'T00:00:00');
   const now=new Date(todayStr()+'T00:00:00');
-  const weeks=Math.floor((now-start)/6048e5);
+  // Whole days first: across a clock change the two midnights are an hour
+  // short of a multiple of seven days, and the week came out one too low.
+  const weeks=Math.floor(Math.round((now-start)/864e5)/7);
   const i=((weeks%w.length)+w.length)%w.length;
   return Object.assign({},w[i],{cycle:Math.floor(weeks/w.length)+1,of:w.length});
 }
@@ -4457,6 +4956,12 @@ function setsToday(ex){
   const wv=_todayWave();
   if(!wv) return base;
   if(wv.label==='דילואד') return Math.max(2,Math.ceil(base/2));
+  // A plan whose load cannot rise progresses on effort, not on more sets; its
+  // waves say so, and the session then takes the same time every week.
+  if(wv.noAdd) return base;
+  // Swings and get-ups keep their set count: their reps are fixed and the
+  // lifter chooses how to make them harder, so the wave does not choose first.
+  if(ex&&ex.prog==='density') return base;
   if(_isHeavyCompound(ex)) return base;   // was /כבד/ on a field 47 entries store as a number
   // One added set per isolation, held through the peak week. Peak earns its
   // name on intensity (RIR 1), not on another ten sets a session.
@@ -4469,7 +4974,40 @@ function roundsToday(ss){
   const wv=_todayWave();
   if(!wv) return base;
   if(wv.label==='דילואד') return Math.max(2,Math.ceil(base/2));
+  if(wv.noAdd) return base;
   return wv.week>=2?base+1:base;
+}
+/** A pair runs in rounds, so both halves show the round count — the
+    exercise's own set count is a different number in three plans, and the
+    screen then named three counts for one piece of work. */
+function _roundsLabel(n,ex){
+  const s=String((ex&&ex.key&&EX[ex.key]&&EX[ex.key].sets)||(ex&&ex.sets)||'');
+  const r=s.split('×')[1];
+  return r?n+'×'+r:s;
+}
+/** The superset an exercise sits in on the active plan, if any. */
+function _ssFor(key){
+  try{
+    const pl=_resolvePlan(getActiveUser());
+    const days=(pl&&pl.days)||[];
+    // the day on screen first: after a swap the same lift can sit in pairs of
+    // different length on two days
+    const here=days[_activeDayIndex()];
+    for(const d of (here?[here]:[]).concat(days))
+      for(const ss of d.supersets||[]) if((ss.pair||[]).includes(key)) return ss;
+  }catch(e){}
+  return null;
+}
+/** The rest an exercise actually gets: in a pair, the rest between rounds. */
+function _restFor(key){
+  const ss=_ssFor(key);
+  return ss?_fmtSec(ss.restBetween)+' בין סבבים':_exRest(EX[key]||{});
+}
+/** Today's scheme for an exercise as the plan actually runs it. */
+function setsLabelFor(key){
+  const ex=EX[key]; if(!ex) return '';
+  const ss=_ssFor(key);
+  return ss?_roundsLabel(roundsToday(ss),ex):setsLabelToday(ex);
 }
 /** The scheme string with today's set count in front of it. */
 function setsLabelToday(ex){
@@ -4497,7 +5035,7 @@ function _planSummaryForAI(){
 }
 function prescriptionLabel(p){
   if(!p) return '';
-  if(p.mode==='time') return 'לפי זמן';
+  if(p.mode==='time') return p.secHigh?(p.secLow===p.secHigh?p.secHigh:p.secLow+'–'+p.secHigh)+' שנ׳':'לפי זמן';
   if(p.mode==='amrap') return 'עד כישלון';
   const reps=p.repLow===p.repHigh?String(p.repLow):p.repLow+'–'+p.repHigh;
   return (p.kg?p.kg+' ק״ג × ':'')+reps;
@@ -4509,15 +5047,46 @@ function renderGymExercise(){
   const next=document.getElementById('gym-next');
   // Hide rest timer when navigating to new exercise
   cancelGymTimer();
+  // The finish screen hides these two, and nothing used to show them again:
+  // the second workout of a visit opened on its first exercise with no way
+  // forward.
+  if(prev) prev.style.display='';
+  if(next) next.style.display='';
+  document.getElementById('gym-overlay')?.classList.remove('gym-finished');
   if(_gymIdx>=_gymExercises.length){
     body.innerHTML=`<div class="gym-done-screen">
       <div class="gym-done-title">סיימת</div>
       <div class="gym-done-sub">האימון הושלם!<br>הגוף שלך מתחזק.</div>
-      <div class="gym-done-xp">+50 נקודות</div>
-      <button class="gym-nav-btn next" onclick="closeGymMode()" style="max-width:200px;margin-top:8px;">סגור</button>
+      <div class="gym-done-xp"><bdi dir="ltr">+50</bdi> נקודות</div>
+      <button class="gym-nav-btn next gym-done-close" onclick="closeGymMode()">סגור</button>
     </div>`;
     if(prev) prev.style.display='none';
     if(next) next.style.display='none';
+    // Only ticking every box in the day table used to mark the day complete,
+    // so a session done entirely in here left the week at 0 of 3.
+    document.getElementById('gym-overlay')?.classList.add('gym-finished');
+    // …and tapping "next" to the end without ticking a single set marked it
+    // complete as well. A session counts when something in it was done.
+    let did=false;
+    try{
+      const tl=getLog(), td=todayStr();
+      const names=[];
+      _gymExercises.forEach(x=>{ if(x.pairKind){ names.push(x.a.name); if(x.b) names.push(x.b.name); } else names.push(x.name); });
+      did=names.some(n=>tl[td]&&tl[td][n]&&Object.values(tl[td][n]).some(Boolean));
+      if(did&&!(tl[td]&&tl[td].__complete)){
+        tl[td].__complete=true; saveLog(tl);
+        updateStreak();
+        if(typeof initTodayHero==='function') initTodayHero();
+      }
+    }catch(e){}
+    if(!did){
+      body.querySelector('.gym-done-title').textContent='נסגר';
+      body.querySelector('.gym-done-sub').innerHTML='לא סומן אף סט, אז האימון לא נספר.<br>אפשר לחזור ולסמן.';
+      body.querySelector('.gym-done-xp').remove();
+      if(prev){ prev.style.display=''; prev.disabled=false; }
+      return;
+    }
+    try{ _refreshOnramp(); }catch(e){}
     addXP(50);
     if(navigator.vibrate) navigator.vibrate([200,100,200]);
     return;
@@ -4529,7 +5098,7 @@ function renderGymExercise(){
     if(next) next.textContent=_gymIdx>=_gymExercises.length-1?'סיים האימון ✓':'הבא ←';
     return;
   }
-  const setsCount=setsToday(ex);
+  const setsCount=_gymSets(ex);
   const today=todayStr(); const log=getLog();
   const checks=Array.from({length:setsCount},(_,i)=>log[today]?.[ex.name]?.[i]||false);
   // The old code pre-filled every weight field with last session's weight and
@@ -4537,22 +5106,24 @@ function renderGymExercise(){
   // an identical session forever. The target goes on the label; the field
   // starts empty so the number logged is the number lifted.
   const _rx=ex.key?prescribe(ex.key):null;
-  const prefillKg='';
-  const prefillReps='';
+  // …except a set already ticked today, which must come back with what was
+  // typed: returning to this screen redrew done sets empty and disabled, and
+  // the next save then wrote the session without them.
+  const saved=_todaySets(ex.key);
   const rowsHTML=checks.map((done,i)=>`
     <div class="gym-set-row${done?' done':''}" id="gym-sr-${i}">
       <span class="gym-sr-num">סט ${i+1}</span>
       <div class="gym-sr-inputs">
-        <input class="gym-sr-kg" id="gym-sr-kg-${i}" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${_rx&&_rx.kg?_rx.kg:'ק״ג'}" value="${prefillKg}" ${done?'disabled':''}/>
+        <input class="gym-sr-kg" id="gym-sr-kg-${i}" type="number" inputmode="decimal" min="0" step="0.5" placeholder="${_rx&&_rx.kg?_rx.kg:'ק״ג'}" value="${saved[i]&&saved[i].kg?saved[i].kg:''}" ${done?'disabled':''}/>
         <span class="gym-sr-x">×</span>
-        <input class="gym-sr-reps" id="gym-sr-reps-${i}" type="number" inputmode="numeric" min="1" max="50" placeholder="${_rx&&_rx.mode==='reps'?_rx.repLow:'חז׳'}" value="${prefillReps}" ${done?'disabled':''}/>
+        <input class="gym-sr-reps" id="gym-sr-reps-${i}" type="number" inputmode="numeric" min="1" max="${_isTimed(ex.key)?600:50}" placeholder="${_rx&&_rx.mode==='reps'?_rx.repLow:_repsPh(ex.key)}" value="${saved[i]&&saved[i].reps?saved[i].reps:''}" ${done?'disabled':''}/>
       </div>
       <button class="gym-check${done?' done':''}" id="gym-chk-${i}" onclick="gymCheckSet(${i})">${done?'✓':''}</button>
     </div>`).join('');
-  const pr=ex.key?(getPRs())[ex.key]:null;
+  const pr=ex.key&&!_isTimed(ex.key)?(getPRs())[ex.key]:null;
   const prBadge=pr?`<div class="gym-pr-badge">PR: ${pr.kg}ק״ג × ${pr.reps}</div>`:'';
   body.innerHTML=`
-    <div class="gym-counter">תרגיל ${_gymIdx+1} מתוך ${_gymExercises.length}</div>
+    <div class="gym-counter">שלב ${_gymIdx+1} מתוך ${_gymExercises.length}</div>
     ${ex.ss?`<div class="gym-ss"><span class="gym-ss-tag">${ex.ss}</span>סופרסט — חלק ${ex.ssPos}${ex.ssPartner?` · מיד אחרי: ${_esc(ex.ssPartner)}`:''}</div>`:''}
     <div class="gym-name" style="color:${_gymColor}">${_esc(ex.name)}</div>
     ${ex.nameEn?`<div class="gym-name-en">${_esc(ex.nameEn)}</div>`:''}
@@ -4564,8 +5135,9 @@ function renderGymExercise(){
         <span class="gym-target-val">${prescriptionHTML(_rx)}</span>
       </div>
       <div class="gym-target-why">${_esc(_rx.reason)}</div>
+      ${_kbGoalHTML(_rx)}
     </div>`:''}
-    <div class="gym-sets-label">${setsLabelToday(ex)}</div>
+    <div class="gym-sets-label">${_schemeHTML(_gymSetsLabel(ex))}</div>
     <div class="gym-setrows">${rowsHTML}</div>`;
   if(prev) prev.disabled=_gymIdx===0;
   if(next) next.textContent=_gymIdx>=_gymExercises.length-1?'סיים האימון ✓':'הבא ←';
@@ -4584,6 +5156,9 @@ function gymCheckSet(i){
     // Actually undo it, the way the superset path already does.
     const uex=_gymExercises[_gymIdx], ut=todayStr(), ul=getLog();
     if(uex&&ul[ut]&&ul[ut][uex.name]){ delete ul[ut][uex.name][i]; saveLog(ul); }
+    // …in the set log too. Ticking now writes at once, so an untick that only
+    // cleared the fields left the mistyped set on record.
+    try{ _saveGymExToSetlog(true,true); }catch(e){}
     return;
   }
   // Read kg/reps from inline inputs
@@ -4600,19 +5175,63 @@ function gymCheckSet(i){
   if(navigator.vibrate) navigator.vibrate(30);
   // Save kg/reps to elog
   if(ex.key&&kg>0&&reps>0){
-    saveElogEntry(ex.key,kg,reps);
-    showToast(kg+'ק"ג × '+reps+' ✓');
+    // Forty seconds is not forty reps: a carry or a hold never feeds the
+    // strength record, which would turn it into a one-rep-max estimate.
+    if(_isTimed(ex.key)) showToast(kg+' ק״ג × '+reps+' שנ׳ ✓');
+    else { saveElogEntry(ex.key,kg,reps); showToast(kg+'ק"ג × '+reps+' ✓'); }
   }
   // Update workout log
   const today=todayStr(); const l=getLog();
   if(!l[today]) l[today]={}; if(!l[today][ex.name]) l[today][ex.name]={};
   l[today][ex.name][i]=true; saveLog(l);
-  // Start integrated rest timer
-  gymPickTimer(_lastTimerSec||90);
+  // Written now, not only on next/prev: a reload or a crash between sets
+  // used to lose everything typed on this screen.
+  try{ _saveGymExToSetlog(false,true); }catch(e){}
+  // The rest this exercise is written with. It used to restart whatever
+  // ran last, and after a superset that is the pair's 45 seconds or its
+  // 105 — so the get-up rested 90 one day and 45 the next.
+  const own=ex.key&&EX[ex.key]?_restSec(_exRest(EX[ex.key])):0;
+  gymPickTimer(_gymManualRest[_gymIdx]||own||_lastTimerSec||90,true);
   if(_tempoOn) speakTempo();
 }
-function _saveGymExToSetlog(){
+/** Bodyweight lifts are logged by reps alone. */
+function _noLoad(key){ return !!(EX[key]&&(EX[key].eq==='none'||EX[key].bwOk)); }
+/** Today's logged sets for an exercise, by set index. */
+function _todaySets(key){
+  const out={};
+  if(!key) return out;
+  try{
+    const e=(_getJSON(SETLOG_KEY,{})[key]||[]).find(x=>x&&x.date===todayStr());
+    ((e&&e.sets)||[]).forEach((s,n)=>{ out[s.i!=null?s.i:n]=s; });
+  }catch(err){}
+  return out;
+}
+/** Sets on today's screen. A row in the day table already carries today's
+    count, so reading it through setsToday again moved it twice: a deload
+    halved the swing to three in the table and to two in here, and an
+    isolation grew by two sets in a loading week. */
+function _gymSets(ex){ return ex&&ex.key&&EX[ex.key]?setsToday(EX[ex.key]):_setCount(ex&&ex.sets); }
+function _gymSetsLabel(ex){ return ex&&ex.key&&EX[ex.key]?setsLabelToday(EX[ex.key]):String((ex&&ex.sets)||''); }
+/** Today's record for one exercise. An empty list leaves an existing record
+    alone unless the caller is undoing a set, and then removes it. */
+function _writeToday(key,sets,purge){
+  if(!sets.length&&!purge) return;
+  const all=_getJSON(SETLOG_KEY,{});
+  const t=todayStr();
+  const rest=(all[key]||[]).filter(x=>x&&x.date!==t);
+  if(sets.length) rest.unshift(_sessionRec(t,sets));
+  if(rest.length) all[key]=rest.slice(0,20); else delete all[key];
+  _setJSON(SETLOG_KEY,all);
+}
+/** purge: a set was just unticked, so an empty screen means an empty record.
+    noPR: called on a tick. Records are kept for leaving the screen, so a
+    mistyped weight that is unticked a second later is not a lifetime best. */
+function _saveGymExToSetlog(purge,noPR){
   const ex=_gymExercises[_gymIdx];
+  const keep=(key,sets)=>{
+    if(!noPR&&!_isTimed(key)) sets.forEach(t=>{ if(t.kg>0&&t.reps>0) savePREntry(key,t.kg,t.reps); });
+    _writeToday(key,sets,purge);
+  };
   if(ex?.pairKind){
     ['a','b'].forEach(s=>{
       const e=ex[s]; if(!e?.key) return;
@@ -4620,37 +5239,20 @@ function _saveGymExToSetlog(){
       for(let r=0;r<roundsToday(ex);r++){
         const kg=parseFloat(document.getElementById(`gym-p-kg-${r}-${s}`)?.value)||0;
         const reps=parseInt(document.getElementById(`gym-p-reps-${r}-${s}`)?.value)||0;
-        if(kg>0) sets.push({kg,reps});
+        if(kg>0||(reps>0&&_noLoad(e.key))) sets.push({kg,reps,i:r});
       }
-      if(!sets.length) return;
-      sets.forEach(s=>{ if(s.kg>0&&s.reps>0) savePREntry(e.key,s.kg,s.reps); });
-      const all=_getJSON(SETLOG_KEY,{});
-      const arr=(all[e.key]||[]).filter(x=>x.date!==todayStr());
-      arr.unshift({date:todayStr(),sets});
-      all[e.key]=arr.slice(0,20);
-      _setJSON(SETLOG_KEY,all);
+      keep(e.key,sets);
     });
     return;
   }
   if(!ex||!ex.key) return;
-  const setsCount=setsToday(ex);
   const sets=[];
-  for(let i=0;i<setsCount;i++){
+  for(let i=0;i<_gymSets(ex);i++){
     const kg=parseFloat(document.getElementById('gym-sr-kg-'+i)?.value)||0;
     const reps=parseInt(document.getElementById('gym-sr-reps-'+i)?.value)||0;
-    if(kg>0) sets.push({kg,reps});
+    if(kg>0||(reps>0&&_noLoad(ex.key))) sets.push({kg,reps,i});
   }
-  if(!sets.length) return;
-  // Gym mode logged sets but never called savePREntry, so anyone who trains
-  // through gym mode alone never recorded a single PR.
-  sets.forEach(s=>{ if(s.kg>0&&s.reps>0) savePREntry(ex.key,s.kg,s.reps); });
-  const all=_getJSON(SETLOG_KEY,{});
-  const arr=all[ex.key]||[];
-  const today=todayStr();
-  const filtered=arr.filter(s=>s.date!==today);
-  filtered.unshift({date:today,sets});
-  all[ex.key]=filtered.slice(0,20);
-  _setJSON(SETLOG_KEY,all);
+  keep(ex.key,sets);
 }
 function gymNext(){
   _saveGymExToSetlog();
@@ -4666,6 +5268,7 @@ function closeGymMode(){
   // Save before tearing anything down: leaving by the ✕ or ESC used to discard
   // whatever was on screen, because only next/prev ever wrote to the setlog.
   try{ _saveGymExToSetlog(); }catch(e){}
+  try{ _refreshOnramp(); }catch(e){}
   document.getElementById('gym-overlay').classList.remove('open');
   document.body.style.overflow='';
   gymReleaseWakeLock();
@@ -4681,9 +5284,12 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.getElementById('gym-overlay')?.classList.contains('open')) return;
   try{ _saveGymExToSetlog(); }catch(e){}
 });
-function gymPickTimer(sec){
+// A rest the lifter chose by hand on this screen outranks the plan's until
+// they leave it; the plan's own rest no longer overwrites their saved default.
+let _gymManualRest={};
+function gymPickTimer(sec,auto){
   if(_gymTimerIv){ clearInterval(_gymTimerIv); _gymTimerIv=null; }
-  _lastTimerSec=sec; _store.setItem('pf_lastTimer',String(sec));
+  if(!auto){ _gymManualRest[_gymIdx]=sec; _lastTimerSec=sec; _store.setItem('pf_lastTimer',String(sec)); }
   _gymTimerTotal=sec; _gymTimerRemain=sec;
   const zone=document.getElementById('gym-rest-timer');
   const msg=document.getElementById('gym-rest-msg');
@@ -5518,6 +6124,7 @@ function openPRShareCard(exKey,kg,reps){
 // PROGRESSIVE OVERLOAD SUGGESTIONS
 // ═══════════════════════════════════════════════════
 function checkProgressiveSuggestion(exKey,kg,reps){
+  if(EX[exKey]&&EX[exKey].eq==='kb') return;   // "try +2.5 kg next set" is not a bell
   const hist=getModalSetHistory(exKey)||[];
   if(hist.length<2) return; // need at least 2 sessions
   // Find best of PREVIOUS session (not current)
@@ -5842,7 +6449,7 @@ const WORKOUT_PLANS={
       {id:'legs',label:'פול-בודי ג׳ — ביתי',shortLabel:'בית ג׳',color:'#B47CFF',
        exercises:['pikePushupElevated','chinupHome','pistolBox','gluteBridgeSL','pushupWide','proneReverseFly','calfRaiseHome','hollowHold']},
     ],
-    dows:[0,2,4],
+    dows:[0,2,4],maxFreq:3,
     schedule:'א׳ א׳ · ג׳ ב׳ · ה׳ ג׳ — משקל גוף בלבד, 48 שעות מנוחה בין אימונים'
   },
   home_band3:{
@@ -5854,7 +6461,7 @@ const WORKOUT_PLANS={
       {id:'legs',label:'פול-בודי ג׳ — גומיות',shortLabel:'גומי ג׳',color:'#B47CFF',
        exercises:['pistolBox','bandChestPress','bandSingleRow','gluteBridgeSL','bandLateral','bandRevFly','calfRaiseHome','plankReach']},
     ],
-    dows:[0,2,4],
+    dows:[0,2,4],maxFreq:3,
     schedule:'א׳ א׳ · ג׳ ב׳ · ה׳ ג׳ — גומיות התנגדות + משקל גוף'
   },
   home_db4:{
@@ -5868,8 +6475,94 @@ const WORKOUT_PLANS={
       {id:'arms',label:'תחתון ב׳ — ביתי',shortLabel:'תחתון ב׳',color:'#FF7A45',
        exercises:['dbRdl','pistolBox','dbReverseLunge','nordicHome','calfRaiseHome','hollowHold']},
     ],
-    dows:[0,1,3,4],
+    dows:[0,1,3,4],maxFreq:4,
     schedule:'א׳ עליון א׳ · ב׳ תחתון א׳ · ד׳ עליון ב׳ · ה׳ תחתון ב׳'
+  },
+  // One kettlebell, after the first month. Seven lifts a day in three pairs
+  // and one opener, because five reviewers agreed on one thing: the earlier
+  // nine-lift version ran 75-80 minutes in its heavy weeks and spent a third
+  // of them on slots that return little — a two-handed deadlift nobody finds
+  // heavy, an overhead triceps extension most people cannot lift ten times,
+  // and an upright row whose narrow grip is loaded internal rotation.
+  //
+  // What a single bell cannot do, bodyweight does: the bar twice a week for
+  // the lats, three kinds of push-up for the chest and the triceps. What it
+  // does best opens the day — a get-up or swings, alone and unhurried.
+  home_kb3:{
+    days:[
+      {id:'push',label:'פול-בודי א׳ — קטלבל',shortLabel:'קטלבל א׳',color:'#CCFF00',noBar:'doorRow',
+       exercises:['kbGetUp','chinupHome','kbPress','kbGobletSquat','pushup','kbSingleLegRdl','kbCurl'],
+       supersets:[
+         {id:'A1',pair:['chinupHome','kbPress'],type:'antagonist',rounds:4,restWithin:30,restBetween:105,
+          note:'משיכה אנכית מול דחיפה אנכית. האחיזה מתאוששת בזמן הלחיצה, ושרירי הלחיצה נחים בזמן המתח.'},
+         {id:'A2',pair:['kbGobletSquat','pushup'],type:'noncompeting',rounds:4,restWithin:30,restBetween:90,
+          note:'רגליים מול חזה. הנשימה היא מה שמגביל כאן, לא השריר — אם הסקוואט נפגע, מאריכים את המנוחה.'},
+         {id:'A3',pair:['kbSingleLegRdl','kbCurl'],type:'noncompeting',rounds:3,restWithin:45,restBetween:75,
+          note:'ירך אחורי ואיזון מול יד קדמית. המעבר ארוך בכוונה: תרגיל איזון לא עושים בנשימה כבדה.'}
+       ]},
+      {id:'pull',label:'פול-בודי ב׳ — קטלבל',shortLabel:'קטלבל ב׳',color:'#00D9FF',noBar:'doorRow',
+       exercises:['kbSwing','chinupHome','kbFloorPress','kbSplitSquat','closePushup','proneReverseFly','calfRaiseHome'],
+       supersets:[
+         {id:'B1',pair:['chinupHome','kbFloorPress'],type:'antagonist',rounds:4,restWithin:30,restBetween:105,
+          note:'משיכה אנכית מול דחיפה אופקית. האחיזה מתאוששת במלואה בזמן הלחיצה על הרצפה.'},
+         {id:'B2',pair:['kbSplitSquat','closePushup'],type:'noncompeting',rounds:3,restWithin:45,restBetween:90,
+          note:'רגל חד-צדדית מול יד אחורית. כל סבב הוא שני סטים של רגליים, צד וצד.'},
+         {id:'B3',pair:['proneReverseFly','calfRaiseHome'],type:'noncompeting',rounds:4,restWithin:15,restBetween:45,
+          note:'כתף אחורית מול שוק. שני תרגילים קלים בסוף האימון, כמעט בלי מנוחה.'}
+       ]},
+      {id:'legs',label:'פול-בודי ג׳ — קטלבל',shortLabel:'קטלבל ג׳',color:'#B47CFF',
+       exercises:['kbSwing','kbPress','kbRow','kbReverseLunge','declinePushup','proneReverseFly','calfRaiseHome'],
+       supersets:[
+         {id:'C1',pair:['kbPress','kbRow'],type:'antagonist',rounds:4,restWithin:30,restBetween:90,
+          note:'לחיצה מעל הראש מול חתירה. דחיפה ומשיכה בלי שריר משותף.'},
+         {id:'C2',pair:['kbReverseLunge','declinePushup'],type:'noncompeting',rounds:3,restWithin:45,restBetween:90,
+          note:'רגליים מול חזה עליון. כל סבב הוא שני סטים של פסיעות, צד וצד.'},
+         {id:'C3',pair:['proneReverseFly','calfRaiseHome'],type:'noncompeting',rounds:4,restWithin:15,restBetween:45,
+          note:'כתף אחורית מול שוק, בסוף האימון.'}
+       ]},
+    ],
+    dows:[0,2,4],maxFreq:3,
+    // No easy week and no added sets. With a bell that cannot get heavier, a
+    // set that stops three reps short is close to no stimulus at all, and the
+    // stock wave spent half of every month there or in a deload. Effort is
+    // the only dial left, so it stays high and the deload comes every sixth
+    // week instead of every fourth.
+    waves:[
+      {week:1,label:'בסיס',rir:2,noAdd:true,note:'שתי חזרות ברזרבה בכל סט — נכנסים לקצב'},
+      {week:2,label:'עבודה',rir:1,noAdd:true,note:'חזרה אחת ברזרבה, רק חזרות נקיות. במתח, בלחיצה, בסווינג ובקימה אף פעם לא עד כישלון'},
+      {week:3,label:'עבודה',rir:1,noAdd:true,note:'חזרה אחת ברזרבה, רק חזרות נקיות. מנסים לנצח את השבוע שעבר בחזרה אחת'},
+      {week:4,label:'עבודה',rir:1,noAdd:true,note:'חזרה אחת ברזרבה, רק חזרות נקיות. מנסים לנצח את השבוע שעבר בחזרה אחת'},
+      {week:5,label:'שיא',rir:1,noAdd:true,note:'השבוע שבו מרוויחים את הקטלבל הבא — רק בחזרות נקיות'},
+      {week:6,label:'דילואד',rir:4,noAdd:true,note:'אותו קטלבל, חצי מהסטים ותחתית הטווח — כאן הגוף בונה את מה שאימנת'}
+    ],
+    progression:'הקפיצה בין קטלבלים גדולה, אז מתקדמים קודם בחזרות, הרבה מעבר לראש הטווח, ורק אז מחליפים. בסווינג ובקימה הטורקית מספר החזרות קבוע. כאב חד, כאב שמקרין לרגל או ליד, נימול או סחרחורת: עוצרים את האימון. כאב שנמשך יותר משלושה ימים: בודקים אצל רופא או פיזיותרפיסט לפני שממשיכים.',
+    schedule:'א׳ א׳ · ג׳ ב׳ · ה׳ ג׳ — קטלבל אחד, מתח ושכיבות סמיכה, בזוגות'
+  },
+  // The first four weeks. A tip on a card is not an on-ramp: the full plan
+  // put fifty swings in front of someone on the third day of their training
+  // life. Here there are no swings and no supersets, the get-up is done
+  // without the bell, and the press is the half-kneeling one that cannot be
+  // cheated by leaning back. The deadlift appears twice a week because it is
+  // the swing with the speed taken out.
+  home_kb_start:{
+    onramp:true,
+    days:[
+      {id:'push',label:'בסיס א׳ — קטלבל',shortLabel:'בסיס א׳',color:'#CCFF00',
+       exercises:['kbDeadlift','kbGobletSquat','kbHalfKneelPress','kbRow','kbFloorPress','kbSuitcaseCarry']},
+      {id:'pull',label:'בסיס ב׳ — קטלבל',shortLabel:'בסיס ב׳',color:'#00D9FF',
+       exercises:['kbGetUp','bwSquat','pushup','doorRow','gluteBridgeSL','plankReach']},
+      {id:'legs',label:'בסיס ג׳ — קטלבל',shortLabel:'בסיס ג׳',color:'#B47CFF',noBar:'kbRow',
+       exercises:['kbDeadlift','chinupHome','kbReverseLunge','kbHalfKneelPress','pushup','hollowHold']},
+    ],
+    dows:[0,2,4],maxFreq:3,
+    waves:[
+      {week:1,label:'לימוד',rir:3,noAdd:true,note:'לומדים את התנועות. כל חזרה נקייה, ועוצרים הרבה לפני כישלון'},
+      {week:2,label:'לימוד',rir:3,noAdd:true,note:'אותן תנועות, קצת יותר חזרות. עדיין עוצרים הרבה לפני כישלון'},
+      {week:3,label:'לימוד',rir:2,noAdd:true,note:'שתי חזרות ברזרבה. הדדליפט צריך לצאת חלק, עם גב ישר בכל חזרה'},
+      {week:4,label:'לימוד',rir:2,noAdd:true,note:'שבוע המבחן: שלושה סטים של שתים עשרה בדדליפט, פעמיים, ועוברים לתוכנית המלאה'}
+    ],
+    progression:'ארבעה שבועות של לימוד, בלי סווינג ובלי עבודה בזוגות. עוברים לתוכנית המלאה (בהגדרות: קטלבל — תוכנית מלאה) כשדדליפט קטלבל יוצא שלושה סטים של שתים עשרה חזרות נקיות בשני אימונים רצופים. את הקימה הטורקית עושים כאן בלי משקל. כאב חד, כאב שמקרין לרגל או ליד, נימול או סחרחורת: עוצרים את האימון. כאב שנמשך יותר משלושה ימים: בודקים אצל רופא או פיזיותרפיסט לפני שממשיכים.',
+    schedule:'א׳ א׳ · ג׳ ב׳ · ה׳ ג׳ — ארבעה שבועות ראשונים עם קטלבל'
   },
   1:{
     days:[
@@ -6100,17 +6793,22 @@ function renderWorkoutDay(panelId,dayObj){
 const _SS_TYPE={antagonist:'אנטגוניסטי',noncompeting:'לא-מתחרה',compound:'קומפאונד'};
 function _buildSupersetRows(day){
   let out='',num=0,_ssNum=0;
+  // Walked in the order the plan lists its exercises. This used to draw every
+  // pair first and push whatever was unpaired to the bottom, which was
+  // invisible while only the last exercise of a day was ever unpaired — and
+  // put the kettlebell get-up, a bell held over the face, at the very end of
+  // a session that had deliberately opened with it. Gym mode reads its order
+  // off these rows, so it followed.
   const paired=new Set();
-  day.supersets.forEach(ss=>{
+  const pairOf={}; day.supersets.forEach(ss=>(ss.pair||[]).forEach(k=>pairOf[k]=ss));
+  const emitPair=ss=>{
     const reps=ss.pair.map(k=>{
       const s=EX[k]?.sets||'3×10';
       const r=s.split('×')[1]||s;   // keep the plan's round count, the exercise's rep range
       return roundsToday(ss)+'×'+r;
     });
     _ssNum++;
-    const restTxt=ss.restBetween>=60
-      ? (ss.restBetween%60?(ss.restBetween/60).toFixed(1):ss.restBetween/60)+' דק׳'
-      : ss.restBetween+' שנ׳';
+    const restTxt=_fmtSec(ss.restBetween);
     out+=`<tr class="ss-head"><td colspan="6">
       <div class="ss-line">
         <span class="ss-tag">זוג ${_ssNum}</span>
@@ -6129,9 +6827,14 @@ function _buildSupersetRows(day){
              .replace('<tr ','<tr class="ss-row'+(j?' ss-row-b':'')+'" data-ss="'+ss.id+'" '
                              +'data-ss-partner="'+_esc(partner)+'" data-ss-pos="'+(j?'ב':'א')+'" ');
     });
+  };
+  day.exercises.forEach(k=>{
+    if(paired.has(k)) return;                 // drawn with its partner already
+    if(pairOf[k]) emitPair(pairOf[k]);
+    else { num++; out+=buildExRow(k,num); }   // unpaired: a plain row, in place
   });
-  // anything the plan listed but didn't pair still gets a plain row
-  day.exercises.filter(k=>!paired.has(k)).forEach(k=>{ num++; out+=buildExRow(k,num); });
+  // a pair naming an exercise the day does not list is still drawn
+  day.supersets.forEach(ss=>{ if(!(ss.pair||[]).some(k=>paired.has(k))) emitPair(ss); });
   return out;
 }
 
@@ -6261,6 +6964,8 @@ function _swapFitsEquipment(e,u){
   const have=(u&&u.home_equipment)||'none';
   if(have==='none') return e.eq==='none';
   if(have==='band') return e.eq==='none'||e.eq==='band';
+  // A kettlebell is not a pair of dumbbells and does not come with bands.
+  if(have==='kb'||have==='kb_start') return e.eq==='none'||e.eq==='kb';
   return e.eq==='none'||e.eq==='band'||e.eq==='db';
 }
 /** Same muscle first, then the same muscle family. Never the same exercise, and
@@ -6274,15 +6979,37 @@ function swapCandidates(exKey,dayKeys){
     if(k===exKey||onDay.has(k)) continue;
     const e=EX[k];
     if(!_swapFitsEquipment(e,u)) continue;
+    // A clean needs a one-arm swing first; it is found by search, not handed
+    // to someone who only wanted a different hinge.
+    if(e.gate) continue;
     if(e.cat===ex.cat) exact.push(k);
     else if(_exFamily(e.cat)===_exFamily(ex.cat)) family.push(k);
   }
   // In a gym, the loadable options come first; bodyweight and bands are still
   // offered, because the machine you wanted may be taken, but they are not the
   // first answer.
-  const rank=k=>{const e=EX[k].eq||'';return e===''?0:e==='db'?1:e==='band'?2:3;};
+  const rank=k=>{const e=EX[k].eq||'';return e===''?0:(e==='db'||e==='kb')?1:e==='band'?2:3;};
   const bySuitability=(x,y)=>rank(x)-rank(y);
   return exact.sort(bySuitability).concat(family.sort(bySuitability));
+}
+/** Without a bar there is no chin-up. The day names its own stand-in, so the
+    pull stays in the session and its superset follows; a lifter who already
+    swapped the chin-up for something else keeps that choice. */
+function _applyNoBar(plan,u){
+  if(!plan||!plan.days||!u||u.pullup_bar!=='no') return plan;
+  let touched=false;
+  const days=plan.days.map(d=>{
+    if(!(d.exercises||[]).includes('chinupHome')) return d;
+    const have=new Set(d.exercises);
+    const to=[d.noBar,'doorRow','kbRow','dbRow','bandRow'].find(k=>k&&EX[k]&&!have.has(k)
+      &&_swapFitsEquipment(EX[k],u));
+    if(!to) return d;
+    touched=true;
+    const sub=k=>k==='chinupHome'?to:k;
+    return Object.assign({},d,{exercises:d.exercises.map(sub)},
+      d.supersets?{supersets:d.supersets.map(x=>Object.assign({},x,{pair:(x.pair||[]).map(sub)}))}:{});
+  });
+  return touched?Object.assign({},plan,{days}):plan;
 }
 /** Rewrite a plan's days through the lifter's saved choices. */
 function _applySwaps(plan,u){
@@ -6310,6 +7037,12 @@ function applySwap(exKey,newKey,dayIdx){
   let u=null; try{ u=getActiveUser(); }catch(e){}
   const pk=String(_getPlanKey(u));
   const sw=getSwaps();
+  // The row a lifter without a bar sees is a stand-in for the chin-up, and
+  // swaps are filed under the plan's own key. Filed under the stand-in, the
+  // choice matched nothing and the toast said "swapped" over an unchanged day.
+  const baseDay=((WORKOUT_PLANS[_getPlanKey(u)]||{}).days||[])[dayIdx];
+  if(baseDay&&u&&u.pullup_bar==='no'&&!(baseDay.exercises||[]).includes(exKey)
+     &&(baseDay.exercises||[]).includes('chinupHome')&&!sw[_swapId(pk,dayIdx,'chinupHome')]) exKey='chinupHome';
   const id=_swapId(pk,dayIdx,exKey);
   if(newKey) sw[id]=newKey; else delete sw[id];
   _store.setItem(SWAP_KEY,JSON.stringify(sw));
@@ -6320,6 +7053,43 @@ function applySwap(exKey,newKey,dayIdx){
     showToast(newKey?('הוחלף ל'+EX[newKey].name):'הוחזר התרגיל המקורי');
   }catch(e){}
 }
+/** The learning plan's own exit test: three sets of twelve in the kettlebell
+    deadlift, two sessions running. */
+function _onrampReady(){
+  const t=todayStr();
+  // today's record is written set by set; it speaks once it is whole
+  const h=(_getJSON(SETLOG_KEY,{}).kbDeadlift||[]).filter(x=>x&&(x.date!==t||((x.sets||[]).length>=3)));
+  const full=x=>((x&&x.sets)||[]).filter(k=>+k.kg>0&&+k.reps>=12).length>=3;
+  // Twelve reps with sixteen kilos is easy for most adults in week one, so
+  // the count alone would open the door before the hinge is a habit.
+  return h.length>=6&&full(h[0])&&full(h[1]);
+}
+function _onrampHTML(){
+  return _onrampReady()
+    ? `<div class="dw-grad dw-grad-ready"><strong>הדדליפט מוכן.</strong> שלושה סטים של שתים עשרה בשני אימונים רצופים. לפני המעבר: הגב נשאר ישר גם בחזרה ה-12, והתנועה מורגשת בישבן ובירך האחורית ולא בגב התחתון.
+        <button class="dw-grad-btn" onclick="graduateKb(true)">עבור לתוכנית המלאה</button></div>`
+    : `<div class="dw-grad">עוברים לתוכנית המלאה אחרי שישה אימוני דדליפט לפחות, כשהוא יוצא שלושה סטים של שתים עשרה חזרות נקיות בשני אימונים רצופים. האפליקציה תציע את המעבר כשזה קורה.
+        <button class="dw-grad-skip" onclick="graduateKb(false)">כבר מניף קטלבל בטכניקה נקייה? עבור עכשיו</button></div>`;
+}
+function _refreshOnramp(){
+  const pl=_resolvePlan(getActiveUser());
+  if(!pl||!pl.onramp) return;
+  document.querySelectorAll('.dw-grad').forEach(el=>{ el.outerHTML=_onrampHTML(); });
+}
+function graduateKb(ready){
+  if(!ready&&!confirm('לעבור לתוכנית המלאה? היא כוללת סווינגים ועבודה בזוגות, ומתאימה רק למי שכבר מניף קטלבל בגב ישר ובלי כאב.')) return;
+  const users=getUsers(); const u=getActiveUser();
+  const i=users.findIndex(x=>x.id===(u&&u.id));
+  if(i<0) return;
+  users[i]=Object.assign({},users[i],{home_equipment:'kb'});
+  saveUsers(users);
+  _store.removeItem(MESO_KEY); _mesoStart();
+  try{
+    renderAdaptivePanels(); injectSwapButtons(); injectSetLogRows();
+    initCheckboxes(); initTodayHero(); updateStreak(); prefillSettingsForm();
+  }catch(e){}
+  showToast('עברת לתוכנית המלאה — שבוע 1');
+}
 function renderAdaptivePanels(){
   const u=getActiveUser();
   const plan=_resolvePlan(u);
@@ -6329,7 +7099,8 @@ function renderAdaptivePanels(){
   const HD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   // first day-of-week each panel is scheduled on, for the "ראשון | 7 תרגילים" line
   const dayName={};
-  dows.forEach((d,i)=>{ const id=days[i%days.length].id; if(!(id in dayName)) dayName[id]=HD[d]; });
+  const _off=_rotOffset(plan,dows.length);
+  dows.forEach((d,i)=>{ const id=days[(i+_off)%days.length].id; if(!(id in dayName)) dayName[id]=HD[d]; });
 
   _ensureDayPanels(days.length);
   const allIds=DAY_PANEL_IDS;
@@ -6389,6 +7160,7 @@ function renderAdaptivePanels(){
             <span class="dw-rir">RIR ${wv.rir}</span>
           </div>
           <div class="dw-note">${_esc(wv.note)}</div>
+          ${plan.onramp?_onrampHTML():''}
           ${plan.progression?`<details class="dw-more"><summary>איך מתקדמים בתוכנית הזו</summary><p>${_esc(plan.progression)}</p></details>`:''}
           <button class="dw-reset" onclick="resetMesocycle()">התחל מחזור חדש</button>`;
       } else if(wc) wc.remove();
@@ -6788,10 +7560,10 @@ function cfTabata(){
 
 // EX and WORKOUT_PLANS are already fully readable in this file, which is
 // served as-is; exposing them costs no privacy and makes the data auditable.
-Object.assign(window,{EX,WORKOUT_PLANS,_isHeavyCompound,_loadStep,_repRange,setsToday,todayStr,_dateKey,
+Object.assign(window,{EX,WORKOUT_PLANS,_isHeavyCompound,_loadStep,_repRange,_syncHomeEq,_kbOwnReps,_sessionRec,KB_LADDER,_todaySets,gymNext,gymPrev,renderGymExercise,setsToday,todayStr,_dateKey,
   _store,_ns,getPRs,savePREntry,getElog,getLog,
   getActiveUser,calcNutrition,getSettings,renderNutritionPanel,renderFoodPanel,getFoodLog,
-  _getPlanKey,_resolvePlan,_buildDayCfg,_planSince,planTenureText,_obState:()=>({freq:_obFreq,split:_obSplit}),
+  _getPlanKey,_resolvePlan,_buildDayCfg,_rotOffset,computeStreak,_gymSets,_refreshOnramp,_restFor,_fmtSec,_schemeHTML,setsLabelFor,_applyNoBar,_onrampReady,graduateKb,selectObLoc,_syncObHome,_isTimed,_planSince,planTenureText,_obState:()=>({freq:_obFreq,split:_obSplit}),
   prescribe,prescriptionHTML,prescriptionLabel,currentWave,resetMesocycle,setsToday,setsLabelToday,roundsToday,
   gymPairCheck,toggleExSearch,estimateMinutes,_placeWarmup,initCollapsibles,renderSubNav,fixNumericRanges,
   openModal,closeModal,closeModalBg,closeAltModal,

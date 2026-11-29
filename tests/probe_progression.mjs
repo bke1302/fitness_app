@@ -181,7 +181,150 @@ export async function progressionProbe() {
         problems.push(r.key + ': 24 weeks across six blocks and the load never rose above ' + r.kg0 + 'kg');
     }
 
-    return { skipped: false, checks: up.length + flat.length + blocks.length, problems, errors, up, flat, blocks };
+    // ── kettlebells: a bell is not a plate ─────────────────────────────────
+    // What the plate arithmetic cannot promise and _prescribeKb does: the next
+    // bell arrives only when the reps on this one predict it can be lifted,
+    // the engine never names a bell the lifter does not own, and the deload
+    // keeps the bell — 60% of a 16 kg bell is a bell nobody has.
+    //
+    // Reloads, because getActiveUser caches the profile and only saveUsers
+    // clears it: written straight to storage, the bells would not be seen and
+    // every check below would run against the previous profile.
+    const setOwned = async owned => {
+      await page.evaluate(owned => {
+        const u = JSON.parse(localStorage.getItem('pf_users'));
+        u[0].workout_location = 'home'; u[0].home_equipment = 'kb'; u[0].workout_freq = 3; u[0].workout_split = null;
+        if (owned) u[0].kb_weights = owned; else delete u[0].kb_weights;
+        localStorage.setItem('pf_users', JSON.stringify(u));
+        localStorage.removeItem('pf_meso_start');
+      }, owned);
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForTimeout(300);
+    };
+    const KB = [['kbPress', 16, 21.5], ['kbRow', 16, 23], ['kbGobletSquat', 16, 24]];
+
+    await setOwned(null);                      // never said: the sizes on the shelf
+    const kbUp = await run(KB);
+    for (const r of kbUp) {
+      if (r.kgEnd !== 20)
+        problems.push(r.key + ': a trainee gaining strength for ' + WEEKS + ' weeks should be on the 20 kg bell, is on ' + r.kgEnd);
+      if (r.states.includes('backoff'))
+        problems.push(r.key + ': backed off a trainee who was improving — landing under the range on a new bell is expected');
+    }
+    await setOwned([16]);                      // one bell, and that is all
+    const kbOne = await run(KB);
+    for (const r of kbOne)
+      if (r.kgEnd !== r.kg0)
+        problems.push(r.key + ': the lifter owns only a 16 kg bell and was prescribed ' + r.kgEnd + 'kg');
+
+    // One prescription from a hand-written history. Sessions newest first;
+    // each is [[kg, reps], ...] or { deload, sets }. `week` moves the block.
+    const rx = (key, sessions, week) => page.evaluate(([key, sessions, week]) => {
+      const p2 = x => String(x).padStart(2, '0');
+      const dk = b => { const d = new Date(); d.setDate(d.getDate() - b);
+        return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+      const log = {};
+      log[key] = sessions.map((s, i) => {
+        const sets = (Array.isArray(s) ? s : s.sets).map(([kg, reps]) => ({ kg, reps }));
+        const rec = { date: dk((i + 1) * 7), sets };
+        if (!Array.isArray(s) && s.deload) rec.deload = true;
+        return rec;
+      });
+      localStorage.setItem('pf_setlog2', JSON.stringify(log));
+      localStorage.setItem('pf_meso_start', dk(((week || 1) - 1) * 7));
+      const p = window.prescribe(key);
+      const sets = window.setsToday(window.EX[key]);
+      const rec = window._sessionRec('x', []);
+      localStorage.removeItem('pf_meso_start');
+      return { kg: p.kg, state: p.state, hi: p.repHigh, lo: p.repLow, reason: p.reason, sets, flagged: !!rec.deload };
+    }, [key, sessions, week || 1]);
+    const say = (name, r) => name + ' — got ' + r.kg + 'kg / ' + r.state + ' / reps to ' + r.hi + ' / "' + r.reason + '"';
+    const expect = (cond, name, r) => { if (!cond) problems.push('kettlebell: ' + say(name, r)); };
+    const x4 = (kg, reps) => [[kg, reps], [kg, reps], [kg, reps], [kg, reps]];
+    let r;
+
+    await setOwned([16, 20]);
+    r = await rx('kbPress', [[[16, 13], [16, 8], [16, 8], [16, 8]]]);
+    expect(r.kg === 20 && r.state === 'up', 'press 13/8/8/8 with the 16 must earn the 20', r);
+    r = await rx('kbPress', [x4(16, 12)]);
+    expect(r.kg === 16 && r.state === 'addreps' && r.hi === 13, 'press 4×12 is one rep short of the bar, which is 13', r);
+    r = await rx('kbPress', [x4(16, 6)]);
+    expect(r.kg === 16 && r.state === 'beat', 'press 4×6 is inside the range: same bell, beat the reps', r);
+    // The deload must not become the baseline: the bell earned in week 3 is
+    // still earned in week 5.
+    r = await rx('kbPress', [{ deload: true, sets: [[16, 5], [16, 5]] }, [[16, 13], [16, 8], [16, 8], [16, 8]]]);
+    expect(r.kg === 20 && r.state === 'up', 'a deload session must not erase a bell already earned', r);
+    // Two sessions under the range with no rep gained: back to the bell below…
+    r = await rx('kbPress', [x4(20, 3), x4(20, 3)]);
+    expect(r.kg === 16 && r.state === 'backoff', 'stalled twice under the range with a lighter bell owned', r);
+    // …unless those are the first sessions on a bell just earned.
+    r = await rx('kbPress', [x4(20, 3), x4(20, 3), [[16, 13], [16, 8], [16, 8], [16, 8]]]);
+    expect(r.kg === 20 && r.state !== 'backoff', 'landing under the range on a new bell is not a stall', r);
+    // Week 4: same bell, bottom of the range, half the sets, and the session is flagged.
+    // This plan deloads in its sixth week, not its fourth.
+    r = await rx('kbPress', [x4(16, 7)], 4);
+    expect(r.state !== 'deload' && r.sets === 4 && !r.flagged, 'week 4 of the kettlebell plan is a working week with the usual sets', r);
+    r = await rx('kbPress', [x4(16, 7)], 6);
+    expect(r.kg === 16 && r.state === 'deload' && r.hi === r.lo && r.sets === 2 && r.flagged,
+      'deload week keeps the bell, halves the sets, and marks the session', r);
+    r = await rx('kbPress', [x4(16, 7)], 2);
+    expect(!r.flagged, 'a working week must not be marked as a deload', r);
+
+    await setOwned([16, 24]);                  // the next bell is +50%
+    r = await rx('kbPress', [x4(16, 20)]);
+    expect(r.kg === 16 && r.state === 'addreps' && /20 ק״ג/.test(r.reason),
+      'no number of reps with a 16 earns a 24; the reason must name the 20 in between', r);
+    await setOwned([8, 16]);                   // +100%
+    r = await rx('kbPress', [x4(8, 20)]);
+    expect(r.kg === 8 && r.state !== 'up', 'twenty presses with 8 kg must not send anyone overhead with 16', r);
+    await setOwned([12, 16]);                  // nothing is sold between these
+    r = await rx('kbCurl', [[[12, 15], [12, 15], [12, 15]]]);
+    expect(r.kg === 12 && !/יגשר/.test(r.reason), 'there is no bell between 12 and 16 to recommend', r);
+    // A mixed session: two easy sets with the 16, then one with the 20. Read
+    // together, the eighteen reps with the 16 would stand in for the 20 and
+    // earn the 24; only the set done with the 20 may speak for the 20.
+    await setOwned([16, 20, 24]);
+    r = await rx('kbRow', [[[16, 18], [16, 18], [20, 12]]]);
+    expect(r.kg === 20, 'sets done with the 16 must not earn the 24', r);
+    await setOwned([16]);                      // logged a bell that is not theirs
+    r = await rx('kbPress', [x4(20, 6)]);
+    expect(r.kg === 16, 'a logged 20 must not be prescribed to someone who marked only the 16', r);
+    r = await rx('kbPress', [x4(16, 12)]);
+    expect(r.kg === 16 && r.state === 'addreps', 'nothing heavier owned: reps, never a bell', r);
+
+    // Ten crisp swings stay ten, in every week of the block.
+    await setOwned([16, 20]);
+    // (four sessions of history: the first four are held at five reps a set)
+    const sw10 = [[16, 10], [16, 10], [16, 10], [16, 10], [16, 10]];
+    r = await rx('kbSwing', [sw10, sw10, sw10, sw10], 2);
+    expect(r.kg === 16 && r.hi === 10 && r.state === 'beat' && r.sets === 5,
+      'a swing is never pushed on reps, load or an automatic extra set', r);
+    r = await rx('kbGetUp', [[[16, 1], [16, 1], [16, 1]]], 3);
+    expect(r.kg === 16 && r.hi === 1 && r.sets === 3 && !/מקצרים/.test(r.reason),
+      'a get-up is never told to cut its rest', r);
+
+    // First session ever: a bell lifter is not told to "find a weight", and
+    // the get-up starts with no bell at all.
+    r = await rx('kbGetUp', []);
+    expect(r.state === 'calibrate' && /בלי משקל/.test(r.reason), 'the first get-up is unloaded', r);
+    r = await rx('kbPress', []);
+    expect(r.state === 'calibrate' && !/מצא משקל/.test(r.reason), 'a first kettlebell session does not ask to pick a weight', r);
+    // Bodyweight lifts are logged at zero load and must still have a history.
+    r = await rx('pushup', [[[0, 12], [0, 11], [0, 10], [0, 9]]]);
+    expect(r.state !== 'calibrate', 'push-ups logged by reps alone must count as a session', r);
+    r = await rx('pushup', [[[0, 20], [0, 20], [0, 20], [0, 20]]]);
+    expect(r.state === 'addreps' && !r.kg, 'push-ups at the top of the range ask for reps, never for load', r);
+
+    // And the catalogue offers a beginner the deadlift, not the clean, for a swing.
+    const swaps = await page.evaluate(() => window.swapCandidates('kbSwing', ['kbSwing']));
+    if (swaps.includes('kbClean')) problems.push('kettlebell: the clean is offered as a swap for the swing');
+    if (!swaps.includes('kbDeadlift')) problems.push('kettlebell: the deadlift is not offered as a swap for the swing');
+    const wrongKit = await page.evaluate(ks => ks.filter(k => ['db', 'band'].includes(window.EX[k].eq || '')), swaps);
+    if (wrongKit.length)
+      problems.push('kettlebell: a dumbbell or band exercise is offered to a lifter who has a kettlebell');
+
+    return { skipped: false, checks: up.length + flat.length + blocks.length + kbUp.length + kbOne.length + 23,
+             problems, errors, up, flat, blocks, kbUp, kbOne };
   } finally {
     await browser.close();
     server.close();

@@ -13,9 +13,13 @@ import { EX, PLANS, setCount, weekFreq, isHeavy } from './catalogue.mjs';
  *
  *  The wave is: 1 accumulate, 2 overload, 3 peak, 4 deload. Weeks 2 and 3 add a
  *  set to everything that is not already expensive to recover from. */
-const setsInWeek = (ex, week) => {
+const setsInWeek = (ex, week, plan) => {
   const base = setCount(ex);
+  // A plan whose waves decline the added set (setsToday: wv.noAdd) never has
+  // a heavier week than its first.
+  if (plan && (plan.waves || []).length && plan.waves.every(w => w.noAdd)) return base;
   if (week === 4) return Math.max(2, Math.ceil(base / 2));
+  if (ex.prog === 'density') return base;   // setsToday: fixed-rep ballistic and skill lifts
   if (isHeavy(ex)) return base;
   return week >= 2 ? base + 1 : base;
 };
@@ -48,6 +52,11 @@ const MAP = {
   'ארבע ראשי': { quads: 1 }, 'ירכיים': { quads: 1, glutes: .5 },
   'ירכיים + ישבן': { quads: 1, glutes: .5 }, 'ישבן + ירכיים': { glutes: 1, quads: .5 },
   'ישבן': { glutes: 1 }, 'ירך אחורי': { hams: 1 },
+  // Swings and cleans. Half credit, and that is deliberate: a ballistic rep is
+  // never taken near failure, so ten of them are not a hard set for the
+  // hamstrings the way ten Romanian deadlifts are. Counting them in full would
+  // let a plan reach its hamstring floor on swings alone.
+  'ירך אחורי — כוח מתפרץ': { hams: .5, glutes: .5 },
   'כל הרגל': { quads: 1, glutes: .5, hams: .5 }, 'כל הגוף': { hams: 1, glutes: .5, back: .5 },
   'מקרבים': { adductors: 1 }, 'שוק': { calves: 1 }, 'שוק — סוליאוס': { calves: 1 },
   'ליבה': { core: 1 }, 'אחיזה + ליבה': { forearms: 1, core: .5 },
@@ -68,7 +77,12 @@ export const HE = {
 // Shortfalls that the equipment makes unavoidable, named one by one so the
 // check still fires on anything new. Bodyweight-only has no lateral raise
 // and no curl; adding one would mean adding equipment, not reordering.
-const ALLOWED = { home_bw3: ['כתף אמצעית', 'יד קדמית'] };
+// A single kettlebell has no lateral raise: the lightest bell most people own
+// is several times what the side delt can raise. An upright row was tried to
+// close the gap and taken out again — two hands on one narrow handle is
+// loaded internal rotation, and a coach and a physiotherapist both refused
+// it. The press is what the side delt gets, and that is named here.
+const ALLOWED = { home_bw3: ['כתף אמצעית', 'יד קדמית'], home_kb3: ['כתף אמצעית'] };
 
 const isPress = ex => /press|push|dip/i.test(ex.en || '') && !/fly|flye|pec deck/i.test(ex.en || '');
 const muscles = ex => {
@@ -87,7 +101,7 @@ export function auditVolume() {
         const ex = EX[k]; if (!ex) return;
         const m = muscles(ex);
         if (!m) { unmapped.add(ex.cat); return; }
-        const n = setCount(ex), p = setsInWeek(ex, 2);
+        const n = setCount(ex), p = setsInWeek(ex, 2, plan);
         for (const mus in m) {
           vol[mus] = (vol[mus] || 0) + n * m[mus] * freq[i];
           peak[mus] = (peak[mus] || 0) + p * m[mus] * freq[i];
@@ -121,7 +135,9 @@ export function auditVolume() {
     rows.push({
       plan: pk, days, vol, over, peak, overreach,
       under: under.filter(u => !accepted.some(a => u.startsWith(a))),
-      inherent: days <= 2,
+      // A learning block is not a growth block: four weeks of technique at
+      // RIR 3 is not held to hypertrophy floors, and says so in its name.
+      inherent: days <= 2 || !!plan.onramp, onramp: !!plan.onramp,
       accepted: under.filter(u => accepted.some(a => u.startsWith(a))),
     });
   }
