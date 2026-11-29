@@ -11,6 +11,9 @@ import { serve } from './serve.mjs';
 const CONFIGS = [
   [4, '4ant'], [4, '4ab'], [4, null], [3, '3ss'], [3, '3ab'], [3, null],
   [2, null], [1, null], [5, null], [6, null], [7, null],
+  // Home plans resolve by equipment, not by split. They were never rendered
+  // here: all eleven configurations above are the gym.
+  [3, null, 'none'], [3, null, 'band'], [3, null, 'kb'], [3, null, 'kb_start'], [4, null, 'db'], [4, null, 'kb'],
 ];
 
 export async function smoke() {
@@ -28,28 +31,39 @@ export async function smoke() {
 
   try {
     await page.goto('http://localhost:' + port + '/index.html', { waitUntil: 'networkidle' });
-    for (const [freq, split] of CONFIGS) {
-      await page.evaluate(([f, s]) => {
+    for (const [freq, split, home] of CONFIGS) {
+      await page.evaluate(([f, s, h]) => {
         localStorage.setItem('pf_users', JSON.stringify([{
           id: 'u1', name: 'בדיקה', weight: 78, height: 178, age: 31, calories: 3052,
           goal: 'lean_bulk', activity: 1.55, gender: 'm', workout_time: '18:00',
-          meal_count: 5, workout_freq: f, workout_split: s, workout_location: 'gym',
+          meal_count: 5, workout_freq: f, workout_split: s,
+          workout_location: h ? 'home' : 'gym', home_equipment: h || 'none',
         }]));
         localStorage.setItem('pf_active_user_id', 'u1');
         localStorage.setItem('pf_onboarded', '1');
-      }, [freq, split]);
+      }, [freq, split, home || null]);
       await page.reload({ waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
 
       const r = await page.evaluate(async () => {
-        const out = { empty: [], modals: [] };
+        const out = { empty: [], modals: [], order: [], key: '' };
         const u = window.getActiveUser();
+        out.key = String(window._getPlanKey(u));
         const plan = window._resolvePlan(u), cfg = window._buildDayCfg(u);
         for (const dow of Object.keys(cfg)) {
           const pid = cfg[dow].panel;
           window.showPanel(pid, null);
           await new Promise(r => setTimeout(r, 120));
           if (!document.querySelectorAll('#panel-' + pid + ' .ex-table tbody tr').length) out.empty.push(pid);
+          // The screen must run the day in the order the plan wrote it. The
+          // superset renderer once drew every pair first and dropped unpaired
+          // lifts to the bottom, which moved a get-up from first to last.
+          const day = plan.days.find(d => d.id === pid);
+          const rows = [...document.querySelectorAll('#panel-' + pid + ' .ex-table tbody tr:not(.ss-head)')];
+          if (day && rows.length === day.exercises.length) {
+            const at = day.exercises.findIndex((k, i) => !rows[i].innerText.includes(window.EX[k].name));
+            if (at >= 0) out.order.push(pid + ' — מקום ' + (at + 1) + ' אמור להיות ' + window.EX[day.exercises[at]].name);
+          } else if (day) out.order.push(pid + ' — ' + rows.length + ' שורות ל-' + day.exercises.length + ' תרגילים');
         }
         for (const d of plan.days) for (const k of d.exercises) {
           window.openModal(k);
@@ -74,8 +88,15 @@ export async function smoke() {
         }
         return out;
       });
-      const tag = 'freq ' + freq + '/' + (split || 'default');
+      const tag = 'freq ' + freq + '/' + (home ? 'home-' + home : split || 'default');
+      // Every day rendering proves nothing if it is the wrong plan's days:
+      // drop the kettlebell branch from _getPlanKey and that profile falls
+      // through to the bodyweight plan, which renders perfectly.
+      const want = { none: 'home_bw3', band: 'home_band3', kb: 'home_kb3', kb_start: 'home_kb_start', db: 'home_db4' }[home];
+      if (want && r.key !== want)
+        problems.push(tag + ': ההגדרות בחרו בתוכנית ' + r.key + ' במקום ' + want);
       r.empty.forEach(p => problems.push(tag + ': היום ' + p + ' מרנדר ריק'));
+      r.order.forEach(p => problems.push(tag + ': סדר התרגילים על המסך שונה מהתוכנית — ' + p));
       r.modals.forEach(m => problems.push(tag + ': חלון התרגיל לא שלם — ' + m));
     }
   } finally {

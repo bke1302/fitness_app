@@ -1,4 +1,4 @@
-const CACHE = 'protocolos-v49';
+const CACHE = 'protocolos-v51';
 
 // Install — cache app shell only; Vite-hashed assets cached dynamically on fetch
 self.addEventListener('install', e => {

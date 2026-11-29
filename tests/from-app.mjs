@@ -70,7 +70,7 @@ export const app = load(
  *  ReferenceError when the name was never declared at all — a sliced copy
  *  without it does not fall through, it dies. */
 export const heavy = load(
-  ['function _exRest(e){', 'function _restSec(str){', 'function _repRange(ex){',
-   'function _isHeavyCompound(ex){'],
+  ['function _fmtSec(sec){', 'function _exRest(e){', 'function _restSec(str){',
+   'function _repRange(ex){', 'function _isHeavyCompound(ex){'],
   ['_isHeavyCompound']
 )._isHeavyCompound;

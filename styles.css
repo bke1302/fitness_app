@@ -1437,7 +1437,8 @@ select:invalid:not(:placeholder-shown){
 .demo-yt-pill{background:#FF0000;color:#fff;font-size:.6rem;font-weight:900;letter-spacing:.8px;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:var(--font-d);}
 
 /* ─── ONBOARDING WIZARD ─── */
-.onboard-overlay{position:fixed;inset:0;background:#000;z-index:600;display:flex;align-items:center;justify-content:center;padding:20px;}
+.onboard-overlay{position:fixed;inset:0;background:#000;z-index:600;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.onboard-overlay>.onboard-box{margin-block:auto;flex-shrink:0;}
 .onboard-box{width:100%;max-width:420px;background:var(--bg2);border:1px solid var(--border2);border-radius:28px;overflow:hidden;animation:modalIn .4s var(--ease-spring);}
 .onboard-header{background:var(--bg3);padding:32px 28px 24px;text-align:center;border-bottom:1px solid var(--border);}
 .onboard-logo{font-family:var(--font-d);font-size:2.2rem;font-weight:900;color:var(--red);letter-spacing:-1px;margin-bottom:4px;}
@@ -2028,7 +2029,7 @@ body{font-size:var(--fs-body);line-height:var(--lh-normal);-webkit-font-smoothin
 .abs-card{order:4;}
 
 /* Split-specific copy is hidden on plans it wasn't written for */
-.plan-generic .trainer-note,.plan-generic .warmup-card{display:none;}
+.plan-generic .trainer-note,.plan-generic .warmup-card,.plan-generic .classic-only,.plan-generic .abs-card{display:none;}
 
 /* An odd number of workout cards: the last one takes the full row rather
    than sitting alone in a half-width column */
@@ -2466,7 +2467,7 @@ body[data-panel="crossfit"] .timer-float{display:flex;}
 
 /* The set-complete control is empty until it is ticked, so it reads as a
    broken input rather than a button. Show a ghost check to be pressed. */
-.gym-check::after{content:'¹3';color:rgba(255,255,255,.22);font-size:1.15rem;line-height:1;}
+.gym-check::after{content:'✓';color:rgba(255,255,255,.22);font-size:1.15rem;line-height:1;}
 .gym-check.done::after{content:none;}
 .gym-pair-side .gym-check::after{font-size:1rem;}
 
@@ -3370,3 +3371,56 @@ bdi[dir="ltr"]{unicode-bidi:isolate;}
 .demo-wrap > .demo-card:first-child{grid-column:1/-1;}
 .demo-card-sm .demo-thumb{min-height:62px;}
 .demo-card-sm .demo-bar-text{font-size:.72rem;}
+
+/* Kettlebell weights the lifter owns. Bordered because every chip is a
+   toggle; the chosen ones carry the one loud colour. */
+.kbw-chips{display:flex;flex-wrap:wrap;gap:var(--space-sm);}
+.kbw-chip{
+  min-width:48px;min-height:44px;padding:0 var(--pad-sm);
+  background:var(--glass);border:1px solid var(--border2);border-radius:var(--radius-md);
+  color:var(--text);font-family:var(--font);font-size:.9375rem;font-weight:700;
+  cursor:pointer;direction:ltr;transition:background .15s,border-color .15s,color .15s;
+}
+.kbw-chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#08090B;}
+.kbw-chip:focus-visible{outline:2px solid var(--lime);outline-offset:2px;}
+.kbw-hint{margin:var(--space-sm) 0 0;font-size:.8125rem;color:var(--muted);}
+
+/* ── progress toward the next kettlebell ── */
+.kb-goal{margin-top:8px;}
+.kb-goal-txt{font-size:var(--fs-meta);color:var(--muted2);line-height:var(--lh-normal);}
+.kb-goal-bar{margin-top:6px;height:6px;border-radius:999px;background:var(--border2);overflow:hidden;}
+.kb-goal-bar span{display:block;height:100%;border-radius:999px;background:var(--lime);}
+/* ── leaving the learning plan ── */
+.dw-grad{margin-top:8px;font-size:var(--fs-meta);color:var(--muted);line-height:var(--lh-normal);}
+.dw-grad-ready{padding:12px;border:1px solid var(--lime);border-radius:var(--radius-md);color:var(--text);}
+.dw-grad-btn{display:block;margin-top:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--lime);color:#0A0B0C;font-family:var(--font);font-size:.9rem;font-weight:800;cursor:pointer;}
+.dw-grad-skip{display:block;margin-top:6px;min-height:44px;padding:0;background:transparent;border:0;color:var(--muted2);font-family:var(--font);font-size:var(--fs-meta);text-decoration:underline;cursor:pointer;text-align:start;}
+/* ── onboarding: where do you train ── */
+.ob-loc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.ob-loc-btn{min-height:48px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font);font-size:.94rem;font-weight:800;cursor:pointer;touch-action:manipulation;}
+.ob-loc-btn.sel{border-color:var(--red);background:rgba(255,90,82,.12);}
+/* the two halves of a pair, each scheme kept in its own reading order */
+.gsl-sep{margin:0 .4em;color:var(--muted);}
+.gsl-part{white-space:nowrap;}
+
+/* finish screen */
+.gym-done-close{flex:0 0 auto;min-height:48px;min-width:160px;margin-top:8px;}
+.gym-finished .rpe-wrap{display:none;}
+.dw-reset{min-height:44px;}
+/* A pair's rounds were sized by their longest exercise name, so a long one
+   pushed the tick buttons off the left edge. The box takes the screen's
+   width and the name wraps inside it. */
+.gym-pair-rounds{width:100%;max-width:100%;align-self:stretch;min-width:0;box-sizing:border-box;}
+.gym-pair-round{min-width:0;max-width:100%;box-sizing:border-box;}
+.gym-pair-nm{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.25;}
+.gym-target-pair{max-width:100%;box-sizing:border-box;}
+.gym-target-pair .gym-target-top{flex-wrap:wrap;gap:2px 10px;}
+/* inline display on the static gym-only blocks outranks a plain rule */
+.plan-generic .classic-only,.plan-generic .abs-card{display:none !important;}
+.gym-nav-btn.gym-done-close{flex:0 0 auto;min-height:48px;min-width:160px;max-width:240px;margin-top:8px;}
+.gym-target-pair .gym-target-lbl{white-space:normal;overflow:visible;text-overflow:clip;min-width:0;flex:1 1 60%;}
+
+/* touch targets of at least 44px on the buttons a lifter hits between sets */
+.grt-skip{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;}
+.gym-tempo-btn{min-height:40px;padding:8px 14px;}
+.link-action{min-height:44px;display:inline-flex;align-items:center;}

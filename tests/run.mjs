@@ -10,6 +10,8 @@ import { EX, PLANS } from './catalogue.mjs';
 import { smoke } from './probe_smoke.mjs';
 import { nutritionProbe } from './probe_nutrition.mjs';
 import { progressionProbe } from './probe_progression.mjs';
+import { gymProbe } from './probe_gym.mjs';
+import { homeProbe } from './probe_home.mjs';
 
 let failed = 0;
 const pass = m => console.log('  PASS  ' + m);
@@ -58,7 +60,8 @@ bad.length
                       (r.over.length ? '  מעל MRV ' + r.over.join(', ') : '')))
   : pass('כל תוכנית עם 3 ימים ומעלה בטווח לכל שריר');
 rows.filter(r => r.inherent).forEach(r =>
-  console.log('        (' + r.plan + ' — ' + r.days + ' ימים בשבוע, מתחת ל-MEV מעצם התדירות)'));
+  console.log('        (' + r.plan + (r.onramp ? ' — תוכנית לימוד של ארבעה שבועות, לא נמדדת בנפח גדילה)'
+    : ' — ' + r.days + ' ימים בשבוע, מתחת ל-MEV מעצם התדירות)')));
 rows.filter(r => (r.accepted || []).length).forEach(r =>
   console.log('        (' + r.plan + ' — מגבלת ציוד מוכרת: ' + r.accepted.join(', ') + ')'));
 
@@ -95,6 +98,24 @@ else if (prog.problems.length || prog.errors.length)
   fail('מנוע ההתקדמות לא מקדם', prog.problems.concat(prog.errors));
 else
   pass(prog.checks + ' תרגילים · המשקל עולה למי שמתחזק, יורד למי שנתקע, ושבוע הדילואד קל יותר');
+
+console.log('\n── מצב אימון ──');
+const gym = await gymProbe();
+if (gym.skipped)
+  console.log('  דילוג  playwright לא מותקן — מצב האימון לא נבדק');
+else if (gym.problems.length || gym.errors.length)
+  fail('תקלות במצב אימון', gym.problems.concat(gym.errors));
+else
+  pass(gym.checks + ' בדיקות בהקשות · סטים נשמרים, האימון נספר, ואפשר להתחיל אימון שני');
+
+console.log('\n── אימוני בית ──');
+const home = await homeProbe();
+if (home.skipped)
+  console.log('  דילוג  playwright לא מותקן — אימוני הבית לא נבדקו');
+else if (home.problems.length || home.errors.length)
+  fail('תקלות באימוני בית', home.problems.concat(home.errors));
+else
+  pass(home.checks + ' בדיקות · תדירות, מוט מתח, מעבר מתוכנית הלימוד, ניסוח המסך וההרשמה');
 
 console.log('\n' + (failed ? '✗ ' + failed + ' קבוצות נכשלו' : '✓ הכל עבר') + '\n');
 process.exit(failed ? 1 : 0);

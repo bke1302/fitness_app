@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap"/></noscript>
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=51">
 </head>
 <body dir="rtl">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -175,7 +175,7 @@
         <span style="color:var(--lime,#FF7A45);display:flex;"><svg class="ico" style="width:24px;height:24px;"><use href="#i-flame"/></svg></span>
         <div>
           <div style="font-size:0.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;">רצף פעיל</div>
-          <div style="font-size:1.1rem;font-weight:800;color:var(--text);"><span id="streak-num">0</span> ימים · <span id="streak-msg" style="font-size:0.86rem;font-weight:600;">מתחילים</span></div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--text);"><span id="streak-num">0</span> <span id="streak-unit">ימים</span> · <span id="streak-msg" style="font-size:0.86rem;font-weight:600;">מתחילים</span></div>
           <div id="streak-micro" class="streak-micro-copy"></div>
         </div>
       </div>
@@ -407,7 +407,7 @@
         </div>
         <div style="margin-top:16px;font-size:0.94rem;color:var(--muted2);line-height:1.8;">
           <strong style="color:var(--text)">חימום ספציפי:</strong> לפני כל תרגיל ראשי — סט אחד קל עם 50% מהמשקל<br>
-          <strong style="color:var(--text)">העמסה מתקדמת:</strong> כשאתה מסיים 3 סטים עם טכניקה מושלמת — הוסף 2.5 ק"ג<br>
+          <strong style="color:var(--text)">העמסה מתקדמת:</strong> כשכל הסטים מגיעים לראש טווח החזרות בטכניקה נקייה, מעלים את המשקל. האפליקציה מחשבת את היעד לכל תרגיל<br>
           <strong style="color:var(--text)">עצימות:</strong> הסיום של כל סט צריך להרגיש כמו 8 מתוך 10 — לא להיכנע, לא להישבר<br>
           <strong style="color:var(--text)">רישום:</strong> כתוב משקל + חזרות בכל אימון — זה מה שמפריד בין מי שגדל ומי שמרקד
         </div>
@@ -615,7 +615,7 @@
       <div class="card-body">
 
         <!-- LEGS MAP -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+        <div class="classic-only" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
           <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;">
             <div style="font-weight:700;color:var(--text);margin-bottom:8px;font-size:0.94rem;">ארבע ראשי — 4 ראשים</div>
             <div style="font-size:0.86rem;color:var(--muted2);line-height:1.9;">
@@ -744,7 +744,7 @@
           </tbody>
         </table>
 
-        <div style="margin-top:16px;background:var(--bg3);border-radius:10px;padding:14px;font-size:0.94rem;color:var(--muted2);line-height:1.8;">
+        <div class="classic-only" style="margin-top:16px;background:var(--bg3);border-radius:10px;padding:14px;font-size:0.94rem;color:var(--muted2);line-height:1.8;">
           <strong style="color:var(--text);">זמן משוער:</strong> כ־85 דק׳ &nbsp;·&nbsp;
           <strong style="color:var(--text);">ארבע ראשי:</strong> 10 סטים &nbsp;·&nbsp;
           <strong style="color:var(--text);">ירך אחורי:</strong> 6 סטים &nbsp;·&nbsp;
@@ -787,7 +787,7 @@
       <div class="card-body">
 
         <!-- ARMS MAP -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+        <div class="classic-only" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
           <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;">
             <div style="font-weight:700;color:var(--text);margin-bottom:8px;font-size:0.94rem;">בייסס — 3 חלקים</div>
             <div style="font-size:0.86rem;color:var(--muted2);line-height:1.9;">
@@ -957,7 +957,7 @@
           </tbody>
         </table>
 
-        <div style="margin-top:16px;background:var(--bg3);border-radius:10px;padding:14px;font-size:0.94rem;color:var(--muted2);line-height:1.8;">
+        <div class="classic-only" style="margin-top:16px;background:var(--bg3);border-radius:10px;padding:14px;font-size:0.94rem;color:var(--muted2);line-height:1.8;">
           <strong style="color:var(--text);">זמן משוער:</strong> כ־85 דק׳ &nbsp;·&nbsp;
           <strong style="color:var(--text);">סטים לבייסס:</strong> 9 &nbsp;·&nbsp;
           <strong style="color:var(--text);">סטים לטריצפס:</strong> 9 &nbsp;·&nbsp;
@@ -1376,24 +1376,48 @@
           <!-- Workout location -->
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
             <label class="settings-label" for="sf-workout-location">איפה אתה מתאמן?</label>
-            <select id="sf-workout-location" class="settings-input" style="cursor:pointer;" onchange="(function(v){var w=document.querySelector('.sf-homeeq-wrap');if(w)w.style.display=v==='home'?'block':'none';})(this.value)">
+            <select id="sf-workout-location" class="settings-input" style="cursor:pointer;" onchange="_syncHomeEq()">
               <option value="gym">מכון כושר</option>
               <option value="home">אימוני בית</option>
             </select>
           </div>
           <div class="sf-homeeq-wrap" style="display:none;margin-top:10px;">
             <label class="settings-label" for="sf-home-equipment">איזה ציוד יש לך בבית?</label>
-            <select id="sf-home-equipment" class="settings-input" style="cursor:pointer;">
+            <select id="sf-home-equipment" class="settings-input" style="cursor:pointer;" onchange="_syncHomeEq()">
               <option value="none">כלום — רק משקל גוף (3 אימונים/שבוע)</option>
               <option value="band">גומיות התנגדות (3 אימונים/שבוע)</option>
+              <option value="kb_start">קטלבל — מתחילים, 4 שבועות ראשונים</option>
+              <option value="kb">קטלבל — תוכנית מלאה (3 אימונים/שבוע)</option>
               <option value="db">משקולות מתכווננות (4 אימונים/שבוע)</option>
             </select>
+            <label class="settings-label" for="sf-pullup-bar" style="margin-top:10px;display:block;">יש לך מוט מתח?</label>
+            <select id="sf-pullup-bar" class="settings-input" style="cursor:pointer;">
+              <option value="yes">כן — מוט בבית, במשקוף או בגינה</option>
+              <option value="no">לא — החלף את המתח בחתירה</option>
+            </select>
+            <p class="kbw-hint">מתח הוא התרגיל היחיד בבית שהעומס שלו גדל איתך. בלי מוט התוכנית מחליפה אותו בחתירה, ומוט למשקוף הוא התוספת הכי משתלמת.</p>
+          </div>
+          <div class="sf-kbw-wrap" style="display:none;margin-top:10px;">
+            <span class="settings-label" id="sf-kbw-label">אילו קטלבלים יש לך? (ק״ג)</span>
+            <div class="kbw-chips" id="sf-kb-weights" role="group" aria-labelledby="sf-kbw-label">
+              <button type="button" class="kbw-chip" data-kg="4" aria-pressed="false">4</button>
+              <button type="button" class="kbw-chip" data-kg="6" aria-pressed="false">6</button>
+              <button type="button" class="kbw-chip" data-kg="8" aria-pressed="false">8</button>
+              <button type="button" class="kbw-chip" data-kg="10" aria-pressed="false">10</button>
+              <button type="button" class="kbw-chip" data-kg="12" aria-pressed="false">12</button>
+              <button type="button" class="kbw-chip" data-kg="16" aria-pressed="false">16</button>
+              <button type="button" class="kbw-chip" data-kg="20" aria-pressed="false">20</button>
+              <button type="button" class="kbw-chip" data-kg="24" aria-pressed="false">24</button>
+              <button type="button" class="kbw-chip" data-kg="28" aria-pressed="false">28</button>
+              <button type="button" class="kbw-chip" data-kg="32" aria-pressed="false">32</button>
+            </div>
+            <p class="kbw-hint">התוכנית תציע רק קטלבל שסימנת, ותודיע כשהגיע הזמן לעבור לבא. היא כוללת גם מתח ושכיבות סמיכה.</p>
           </div>
 
           <!-- Workout frequency -->
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
             <label class="settings-label" for="sf-workout-freq">תדירות אימון בשבוע</label>
-            <select id="sf-workout-freq" class="settings-input" style="cursor:pointer;" onchange="(function(v){var sw=document.querySelector('.sf-split-wrap');var s3=document.getElementById('sf-workout-split-3');var s4=document.getElementById('sf-workout-split-4');sw.style.display=(v==='3'||v==='4')?'block':'none';if(s3)s3.style.display=v==='3'?'block':'none';if(s4)s4.style.display=v==='4'?'block':'none';})(this.value)">
+            <select id="sf-workout-freq" class="settings-input" style="cursor:pointer;" onchange="(function(v){var sw=document.querySelector('.sf-split-wrap');var s3=document.getElementById('sf-workout-split-3');var s4=document.getElementById('sf-workout-split-4');sw.style.display=(v==='3'||v==='4')?'block':'none';if(s3)s3.style.display=v==='3'?'block':'none';if(s4)s4.style.display=v==='4'?'block':'none';})(this.value);_syncHomeEq()">
               <option value="1">1×/שבוע — כל הגוף</option>
               <option value="2">2×/שבוע — כל הגוף א׳/ב׳</option>
               <option value="3">3×/שבוע — בחר סגנון</option>
@@ -1402,6 +1426,7 @@
               <option value="6">6×/שבוע — דחיפה/משיכה/רגליים ×2</option>
               <option value="7">7×/שבוע — לא מומלץ</option>
             </select>
+            <p class="kbw-hint" id="sf-freq-hint" hidden></p>
           </div>
           <div class="sf-split-wrap" style="display:none;margin-top:10px;">
             <label class="settings-label">סגנון תוכנית</label>
@@ -1787,9 +1812,44 @@
     </div>
     <!-- STEP 4: Workout Frequency -->
     <div class="onboard-step" id="ob-step-4">
-      <div class="onboard-step-title">כמה פעמים בשבוע?</div>
+      <div class="onboard-step-title">איפה מתאמנים?</div>
+      <div class="ob-loc-row">
+        <button type="button" class="ob-loc-btn sel" data-loc="gym" onclick="selectObLoc(this)">מכון כושר</button>
+        <button type="button" class="ob-loc-btn" data-loc="home" onclick="selectObLoc(this)">בבית</button>
+      </div>
+      <div id="ob-home-wrap" hidden>
+        <label class="settings-label" for="ob-home-equipment">איזה ציוד יש לך בבית?</label>
+        <select id="ob-home-equipment" class="settings-input" style="cursor:pointer;" onchange="_syncObHome()">
+          <option value="none">כלום — רק משקל גוף</option>
+          <option value="band">גומיות התנגדות</option>
+          <option value="kb_start">קטלבל — מתחילים</option>
+          <option value="kb">קטלבל — תוכנית מלאה</option>
+          <option value="db">משקולות מתכווננות</option>
+        </select>
+        <div id="ob-kbw-wrap" hidden style="margin-top:10px;">
+          <span class="settings-label" id="ob-kbw-label">אילו קטלבלים יש לך? (ק״ג)</span>
+          <div class="kbw-chips" id="ob-kb-weights" role="group" aria-labelledby="ob-kbw-label">
+            <button type="button" class="kbw-chip" data-kg="4" aria-pressed="false">4</button>
+            <button type="button" class="kbw-chip" data-kg="6" aria-pressed="false">6</button>
+            <button type="button" class="kbw-chip" data-kg="8" aria-pressed="false">8</button>
+            <button type="button" class="kbw-chip" data-kg="10" aria-pressed="false">10</button>
+            <button type="button" class="kbw-chip" data-kg="12" aria-pressed="false">12</button>
+            <button type="button" class="kbw-chip" data-kg="16" aria-pressed="false">16</button>
+            <button type="button" class="kbw-chip" data-kg="20" aria-pressed="false">20</button>
+            <button type="button" class="kbw-chip" data-kg="24" aria-pressed="false">24</button>
+            <button type="button" class="kbw-chip" data-kg="28" aria-pressed="false">28</button>
+            <button type="button" class="kbw-chip" data-kg="32" aria-pressed="false">32</button>
+          </div>
+        </div>
+        <label class="settings-label" for="ob-pullup-bar" style="margin-top:10px;display:block;">יש לך מוט מתח?</label>
+        <select id="ob-pullup-bar" class="settings-input" style="cursor:pointer;">
+          <option value="yes">כן</option>
+          <option value="no">לא — החלף את המתח בחתירה</option>
+        </select>
+      </div>
+      <div class="onboard-step-title" style="margin-top:22px;">כמה פעמים בשבוע?</div>
       <div style="font-size:0.86rem;color:var(--muted);text-align:center;margin-bottom:16px;">התוכנית תותאם אוטומטית לתדירות שלך</div>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px;">
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:20px;">
         <button class="ob-freq-btn" data-freq="1" onclick="selectObFreq(this)" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 4px;cursor:pointer;font-family:var(--font);text-align:center;">
           <div style="font-size:1.4rem;font-weight:900;color:var(--text);">1</div>
           <div style="font-size:0.8rem;color:var(--muted);">פעמים</div>
@@ -1819,6 +1879,7 @@
           <div style="font-size:0.72rem;color:var(--muted);">לא מומלץ</div>
         </button>
       </div>
+      <p class="kbw-hint" id="ob-freq-hint" hidden style="margin:-10px 0 14px;"></p>
       <!-- Split selector — visible for 3x/week and 4x/week -->
       <div id="ob-split-wrap" style="display:none;margin-bottom:4px;">
         <div style="font-size:0.86rem;color:var(--muted);text-align:center;margin-bottom:10px;">בחר סגנון:</div>
@@ -1897,6 +1958,6 @@
   <button class="timer-btn" id="timer-btn" onclick="onTimerBtnClick()">מנוחה</button>
 </div>
 
-    <script type="module" src="app.js?v=49"></script>
+    <script type="module" src="app.js?v=51"></script>
 </body>
 </html>
