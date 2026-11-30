@@ -806,7 +806,7 @@
           </div>
         </div>
 
-        <div style="font-size:0.94rem;color:var(--muted);margin-bottom:14px;background:var(--bg2);border:1px solid var(--border);padding:11px 14px;border-radius:var(--radius-md);">
+        <div class="classic-only" style="font-size:0.94rem;color:var(--muted);margin-bottom:14px;background:var(--bg2);border:1px solid var(--border);padding:11px 14px;border-radius:var(--radius-md);">
           סופרסט — בצע את שני התרגילים ברצף בלי מנוחה, ואז נוח 75 שנ׳. פחות זמן, יותר נפח דם בשריר.
         </div>
 
@@ -1387,7 +1387,7 @@
               <option value="none">כלום — רק משקל גוף (3 אימונים/שבוע)</option>
               <option value="band">גומיות התנגדות (3 אימונים/שבוע)</option>
               <option value="kb_start">קטלבל — מתחילים, 4 שבועות ראשונים</option>
-              <option value="kb">קטלבל — תוכנית מלאה (3 אימונים/שבוע)</option>
+              <option value="kb">קטלבל — תוכנית מלאה (3 או 4 אימונים/שבוע)</option>
               <option value="db">משקולות מתכווננות (4 אימונים/שבוע)</option>
             </select>
             <label class="settings-label" for="sf-pullup-bar" style="margin-top:10px;display:block;">יש לך מוט מתח?</label>
@@ -1502,7 +1502,7 @@
     <div class="modal-body">
       <div class="modal-head"><div class="modal-title" id="m-title"></div></div>
       <div class="info-row" id="m-info"></div>
-      <div id="m-alt-wrap"></div>
+      <div id="m-target"></div>
       <div id="m-coach-tip"></div>
       <div class="demo-wrap" id="m-demo"></div>
       <div class="m-section">תיאור</div>
@@ -1512,6 +1512,7 @@
       <div class="m-section">טיפים לביצוע</div>
       <ul class="tips-list" id="m-tips"></ul>
       <div id="m-setlog-section"></div>
+      <div id="m-alt-wrap"></div>
     </div>
   </div>
 </div>
@@ -1586,7 +1587,7 @@
   <div class="gym-header">
     <div class="gym-badge" id="gym-badge">דחיפה</div>
     <span class="gym-stopwatch" id="gym-stopwatch">0:00</span>
-    <button class="gym-tempo-btn" id="gym-tempo-btn" onclick="toggleTempo()">קצב כבוי</button>
+    <button class="gym-tempo-btn" id="gym-tempo-btn" aria-pressed="false" onclick="toggleTempo()">ספירה בקול: כבויה</button>
     <button class="gym-close" aria-label="סגור מצב אימון" onclick="confirmCloseGymMode()">✕</button>
   </div>
   <div class="gym-body" id="gym-body"></div>
@@ -1609,7 +1610,7 @@
           <button onclick="gymPickTimer(120)">2:00</button>
           <button onclick="gymPickTimer(180)">3:00</button>
         </div>
-        <button class="grt-skip" onclick="cancelGymTimer()">דלג ›</button>
+        <button class="grt-skip" onclick="cancelGymTimer()">דלג ‹</button>
       </div>
     </div>
   </div>

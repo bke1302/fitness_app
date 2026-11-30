@@ -92,7 +92,7 @@ export async function smoke() {
       // Every day rendering proves nothing if it is the wrong plan's days:
       // drop the kettlebell branch from _getPlanKey and that profile falls
       // through to the bodyweight plan, which renders perfectly.
-      const want = { none: 'home_bw3', band: 'home_band3', kb: 'home_kb3', kb_start: 'home_kb_start', db: 'home_db4' }[home];
+      const want = { none: 'home_bw3', band: 'home_band3', kb: freq >= 4 ? 'home_kb4' : 'home_kb3', kb_start: 'home_kb_start', db: 'home_db4' }[home];
       if (want && r.key !== want)
         problems.push(tag + ': ההגדרות בחרו בתוכנית ' + r.key + ' במקום ' + want);
       r.empty.forEach(p => problems.push(tag + ': היום ' + p + ' מרנדר ריק'));

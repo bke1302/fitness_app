@@ -3424,3 +3424,97 @@ bdi[dir="ltr"]{unicode-bidi:isolate;}
 .grt-skip{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;}
 .gym-tempo-btn{min-height:40px;padding:8px 14px;}
 .link-action{min-height:44px;display:inline-flex;align-items:center;}
+
+.dw-warm{margin:6px 0 0;padding-inline-start:20px;font-size:var(--fs-meta);color:var(--muted);line-height:var(--lh-normal);}
+.dw-warm li{margin-bottom:2px;}
+
+/* touch targets, round three */
+.dw-more summary{min-height:44px;display:flex;align-items:center;}
+.gym-close{height:44px;min-width:44px;}
+.rpe-label{min-height:44px;}
+.ob-freq-btn{padding:12px 2px !important;min-width:0;overflow:hidden;}
+.ob-freq-btn div:last-child{font-size:.64rem !important;letter-spacing:-.2px;}
+
+/* ── the plan's knowledge is a row to open, not a line of grey text ── */
+.dw-more{margin-top:0;border-top:1px solid var(--border)}
+.dw-note + .dw-more,.dw-grad + .dw-more{margin-top:10px}
+.dw-more summary{justify-content:space-between;gap:10px;color:var(--text);font-size:.92rem;padding:0}
+.dw-more summary::after{content:'';flex:0 0 auto;width:8px;height:8px;margin-inline-end:4px;border:solid var(--lime);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s}
+.dw-more[open] summary::after{content:'';transform:rotate(-135deg)}
+.dw-more p,.dw-more .dw-warm{margin:0 0 12px;color:var(--muted2);font-size:.9rem;line-height:1.6}
+.dw-more summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:6px}
+.dw-rir{font-family:var(--font);}
+@media (hover:none){.dw-more summary:hover:not(:active){color:var(--text)}}
+/* the target leads the exercise window; the videos follow, smaller */
+#m-target .gym-target{margin:4px 0 12px}
+.demo-thumb{height:76px}
+.demo-card-sm .demo-thumb{display:none}
+.demo-card-sm .demo-bar-text{font-size:.82rem}
+.ss-tag{font-size:.75rem}
+@media(max-width:480px){.ss-tag{font-size:.75rem}}
+.gym-tempo-btn{font-size:.75rem;letter-spacing:0;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dw-more summary::after{transition:none}}
+
+/* ── readable floor: nothing a lifter reads is under 12px ── */
+.hero-badge,.today-hero-day,.weekly-stat-label,.badge,.dc-name,.wr-stat-lbl,.mbn-label,
+.modal-hero-cat,.demo-ex-tag,.demo-yt-pill,.m-section,.anat-fig figcaption,.msl-subtitle,
+.msl-set-num,.msl-prev-hint,.msl-hist-label,.msl-hist-date,.msl-hist-data,
+.gym-badge,.gym-counter,.gym-muscle-tag,.gym-sr-num,.head-meta span{font-size:.75rem !important;}
+.today-hero-day,.weekly-stat-label,.wr-stat-lbl,.modal-hero-cat,.msl-hist-label,.gym-counter{letter-spacing:.04em;}
+.gym-badge{letter-spacing:.08em;}
+#panel-dashboard [style*="font-size:0.72rem"],#panel-dashboard [style*="font-size:.72rem"]{font-size:.75rem !important;}
+.demo-yt-pill{background:#C40000;color:#fff;}
+/* ── fingers: every field and control at least 44px tall ── */
+.msl-kg,.msl-reps,.gym-sr-kg,.gym-sr-reps{min-height:44px;}
+.subnav-btn{min-height:44px;}
+.card-head[onclick],.card-head[role="button"]{min-height:44px;}
+#panel-dashboard button[onclick*="WaterCup"]{min-height:44px;}
+label:has(> input[id^="habit-cb-"]){min-height:44px;}
+.gym-check:focus-visible,.gym-sr-kg:focus-visible,.gym-sr-reps:focus-visible,.msl-kg:focus-visible,.msl-reps:focus-visible{outline:2px solid var(--lime);outline-offset:2px;}
+/* the two extra searches are rows, not half-width tiles that break their labels */
+.demo-wrap{grid-template-columns:1fr;}
+.demo-card-sm{margin-top:0;}
+.demo-card-sm .demo-bar{min-height:44px;}
+/* both targets of a pair are the same width */
+.gym-body .gym-target{align-self:stretch;box-sizing:border-box;}
+.gym-tempo-btn{min-height:44px;}
+.gym-check{min-height:44px;min-width:44px;}
+
+/* ── round two: what the reviewers found ── */
+.ex-tgt{margin-top:3px;font-size:.8rem;font-weight:700;color:var(--cyan);}
+.ex-table tbody tr[onclick]:focus-visible{outline:2px solid var(--lime);outline-offset:-2px;}
+.hero-wave-chip{color:var(--text);}
+.day-head-card .day-wave{margin-top:12px;}
+.dw-more .dw-reset{margin:0 0 12px;min-height:44px;padding:0 16px;}
+/* facts are not warnings */
+.info-pill strong{color:var(--text);}
+/* exercise window: replacing the exercise is the last thing, and quiet */
+#m-alt-wrap{margin-top:16px;}
+#m-alt-wrap .m-alt-btn{background:none;border:1px solid var(--border2);color:var(--muted2);min-height:44px;}
+.msl-cols{background:none !important;border:none !important;padding-block:0 !important;min-height:0 !important;}
+.msl-cols .msl-inputs{display:flex;align-items:center;}
+.msl-col{width:68px;text-align:center;font-size:.75rem;color:var(--muted2);font-weight:600;}
+.msl-cols .msl-prev-hint{color:var(--muted2);}
+/* a pair: the boxes to fill are on the first screen */
+.gym-body .gym-name.gym-name-pair{font-size:clamp(1.1rem,5vw,1.45rem) !important;letter-spacing:-.3px;line-height:1.2;margin-bottom:4px;}
+.gym-name-pair + .gym-sets-label{font-size:.95rem;margin-bottom:6px;}
+.gym-target.gym-target-pair{padding:9px 12px;margin:6px 0 0;}
+.gym-target-pair .gym-target-val{font-size:1.15rem;}
+.gym-target-pair .rx-x,.gym-target-pair .rx-word{font-size:.95rem;}
+.gym-target-pair .gym-target-why{font-size:.78rem;margin-top:2px;line-height:1.4;}
+.gym-target-pair .kb-goal{margin-top:6px;}
+.kb-goal-txt{font-size:.8rem !important;color:var(--text) !important;}
+/* seven days, seven columns, nothing cut at the edge */
+#dash-week-row{grid-template-columns:repeat(7,minmax(0,1fr)) !important;}
+#dash-week-row .dash-day-chip{min-width:0;width:auto;padding-inline:2px;}
+.grt-presets.has-rx button:last-child{display:none;}
+
+/* the weekly strip on a phone: the letter of the day, and the session's name
+   whole on two short lines — never a word cut at the cell's edge */
+@media (max-width:680px){
+  .day-cell .dc-full{display:none;}
+  .day-cell .dc-sat{display:inline !important;}
+  .day-cell .dc-name{font-size:.8rem !important;}
+  .day-cell{min-height:56px;}
+}
+.dc-sat{display:none;}

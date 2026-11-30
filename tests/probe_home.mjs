@@ -59,7 +59,7 @@ export async function homeProbe() {
     await page.goto('http://localhost:' + port + '/index.html', { waitUntil: 'networkidle' });
 
     // ── frequency: whole-body home plans stop at three, never back to back ──
-    for (const eq of ['none', 'band', 'kb', 'kb_start']) {
+    for (const eq of ['none', 'band', 'kb_start']) {
       for (const freq of [4, 5, 6]) {
         await profile({ home_equipment: eq, workout_freq: freq });
         const dows = await page.evaluate(() => window._resolvePlan(window.getActiveUser()).dows);
@@ -67,6 +67,28 @@ export async function homeProbe() {
         want(dows.length === 3 && !adjacent,
           'ציוד ' + eq + ' עם ' + freq + ' אימונים בשבוע: נקבעו ימים ' + dows.join(',') + ' — תוכנית לכל הגוף בימים רצופים');
       }
+    }
+    // kettlebell at four or more: the upper/lower plan, four days, and the
+    // physiotherapist's limits hold on every pair of back-to-back days
+    for (const freq of [3, 4, 5, 6]) {
+      await profile({ home_equipment: 'kb', workout_freq: freq });
+      const k = await page.evaluate(() => {
+        const u = window.getActiveUser(), p = window._resolvePlan(u);
+        return { key: window._getPlanKey(u), dows: p.dows, days: p.days.map(d => d.exercises) };
+      });
+      want(k.key === (freq >= 4 ? 'home_kb4' : 'home_kb3') && k.dows.length === (freq >= 4 ? 4 : 3),
+        'קטלבל עם ' + freq + ' אימונים בשבוע קיבל ' + k.key + ' עם ' + k.dows.length + ' ימים');
+      const over = ['kbPress', 'kbHalfKneelPress', 'kbPushPress', 'kbGetUp'];
+      const clash = [];
+      k.dows.forEach((d, i) => {
+        const j = (i + 1) % k.dows.length, gap = (k.dows[j] - d + 7) % 7;
+        if (gap !== 1) return;
+        const a = k.days[i % k.days.length], b = k.days[j % k.days.length];
+        if (a.includes('kbSwing') && b.includes('kbSwing')) clash.push('סווינג');
+        if (a.some(x => over.includes(x)) && b.some(x => over.includes(x))) clash.push('מעל הראש');
+        if (a.includes('chinupHome') && b.includes('chinupHome')) clash.push('מתח');
+      });
+      want(!clash.length, 'קטלבל ' + freq + ' בשבוע: בימים רצופים — ' + clash.join(', '));
     }
     // dumbbells are an upper/lower split and keep their four days
     await profile({ home_equipment: 'db', workout_freq: 4 });
@@ -105,7 +127,7 @@ export async function homeProbe() {
     });
     want(!nb.some(d => d.ex.includes('chinupHome') || d.pairs.some(p => p.includes('chinupHome'))),
       'בלי מוט מתח, התוכנית עדיין כוללת מתח');
-    want(nb[0].ex[1] === 'doorRow' && nb[0].pairs[0][0] === 'doorRow' && nb[1].ex[1] === 'doorRow' && nb[1].pairs[0][0] === 'doorRow',
+    want(nb[0].ex[1] === 'doorRow' && nb[0].pairs[0][0] === 'doorRow' && nb[1].ex[0] === 'doorRow' && nb[1].pairs[0][0] === 'doorRow',
       'בלי מוט מתח, המשיכה לא הוחלפה בחתירה באותו מקום ובאותו זוג: ' + JSON.stringify(nb.slice(0, 2)));
     want(nb.every(d => new Set(d.ex).size === d.ex.length), 'ההחלפה למי שאין לו מוט יצרה תרגיל כפול באותו יום');
     const rowsA = await page.evaluate(() => { window.showPanel('push', null);
@@ -233,7 +255,7 @@ export async function homeProbe() {
     await page.evaluate(() => {
       window.showPanel('settings', null);
       document.getElementById('sf-workout-location').value = 'home';
-      document.getElementById('sf-home-equipment').value = 'kb';
+      document.getElementById('sf-home-equipment').value = 'none';
       window._syncHomeEq();
       window.saveSettingsForm();
     });
@@ -281,8 +303,11 @@ export async function homeProbe() {
     await page.selectOption('#ob-pullup-bar', 'no');
     want(await page.evaluate(() => document.getElementById('ob-split-wrap').style.display === 'none'),
       'בהרשמה לאימוני בית עדיין מוצגת בחירת סגנון של מכון');
+    want(await page.evaluate(() => document.getElementById('ob-freq-hint').hidden),
+      'בהרשמה: 4 אימונים בקטלבל מקבלים הסבר שהתוכנית עד 3, אף שיש תוכנית של 4');
+    await page.locator('.ob-freq-btn[data-freq="5"]').click(); await page.waitForTimeout(150);
     want(await page.evaluate(() => !document.getElementById('ob-freq-hint').hidden),
-      'בהרשמה: 4 אימונים לתוכנית של 3, בלי הסבר');
+      'בהרשמה: 5 אימונים לתוכנית של 4, בלי הסבר');
     const wide = await page.evaluate(() => [...document.querySelectorAll('#ob-step-4 *')].filter(e => {
       const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); }).length);
     want(wide === 0, wide + ' אלמנטים בשלב האחרון של ההרשמה חורגים מרוחב המסך');
@@ -293,7 +318,7 @@ export async function homeProbe() {
                key: window._getPlanKey(window.getActiveUser()),
                chin: window._resolvePlan(window.getActiveUser()).days.some(d => d.exercises.includes('chinupHome')) };
     });
-    want(nu.loc === 'home' && nu.eq === 'kb' && nu.bar === 'no' && (nu.kb || []).join() === '12' && nu.key === 'home_kb3' && !nu.chin,
+    want(nu.loc === 'home' && nu.eq === 'kb' && nu.bar === 'no' && (nu.kb || []).join() === '12' && nu.key === 'home_kb4' && !nu.chin,
       'ההרשמה לא שמרה את מקום האימון, הציוד והמוט: ' + JSON.stringify(nu));
 
     // …and the first screen is the plan that was chosen, not the default one
@@ -317,15 +342,15 @@ export async function homeProbe() {
     const mon5 = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 35); return iso(d); })();
     await profile({}, { pf_meso_start: mon5 });
     want(await page.evaluate(() => window.currentWave(window._resolvePlan(window.getActiveUser())).label) === 'דילואד', 'הבדיקה לא הגיעה לשבוע הדילואד');
-    await startGym('pull');
+    await startGym('legs');
     const dlRows = await page.evaluate(() => ({ rows: document.querySelectorAll('.gym-set-row').length, label: document.querySelector('.gym-sets-label').textContent.trim(),
-      table: document.querySelector('#panel-pull .ex-table tbody tr[onclick] .sets-cell').textContent.trim() }));
+      table: document.querySelector('#panel-legs .ex-table tbody tr[onclick] .sets-cell').textContent.trim() }));
     want(dlRows.rows === 3 && dlRows.label === '3×10' && dlRows.table === '3×10',
       'בשבוע הדילואד הטבלה ומצב האימון לא מסכימים על מספר הסטים של הסווינג: ' + JSON.stringify(dlRows));
     await closeGym();
     // a mistyped set that is unticked leaves no record and no PR
     await profile({});
-    await startGym('pull');
+    await startGym('legs');
     await page.fill('#gym-sr-kg-0', '500'); await page.fill('#gym-sr-reps-0', '10');
     await page.click('#gym-chk-0'); await page.waitForTimeout(200);
     await page.click('#gym-chk-0'); await page.waitForTimeout(200);
@@ -379,6 +404,181 @@ export async function homeProbe() {
     const neg = await page.evaluate(() => ({ pull: window.prescribe('pullup').kg, bench: window.prescribe('benchPress').kg }));
     want(!(neg.pull < 0) && !(neg.pull > 0), 'מתח שנרשם בלי משקל קיבל מרשם של ' + neg.pull + ' ק״ג');
     want(neg.bench >= 60, 'לחיצת חזה שנרשמה פעם אחת בלי משקל איבדה את המשקל שלה: ' + neg.bench);
+
+    // ── the four-day plan, after its hostile review ──
+    await profile({ workout_freq: 4 });
+    want(await page.evaluate(() => !window.swapCandidates('kbPress', []).includes('kbPushPress')),
+      'פוש פרס מוצע כהחלפה ללחיצה כבר מהיום הראשון');
+    const kb4 = await page.evaluate(() => window._resolvePlan(window.getActiveUser()).days.map(d => d.exercises));
+    want(!kb4[2].includes('kbGetUp'), 'קימה טורקית בשני ימי העליון');
+    want(kb4[1].indexOf('kbSplitSquat') >= 0 && kb4[1].indexOf('kbSplitSquat') < kb4[1].indexOf('kbSingleLegRdl'),
+      'הסקוואט הבולגרי בא אחרי הדדליפט על רגל אחת, בסוף האימון');
+    want(await page.evaluate(() => !/עושים את הבא בתור/.test(window.WORKOUT_PLANS.home_kb4.progression)),
+      'התוכנית עדיין אומרת לעשות את האימון הבא בתור, מה שיוצר שני ימי סווינג רצופים');
+    want(await page.evaluate(() => !/עד שבעה/.test(window.WORKOUT_PLANS.home_kb4.progression + window.EX.kbSwing.progNote)),
+      'הטקסט מבטיח עד שבעה סטי סווינג, והאפליקציה לא מאפשרת יותר מחמישה');
+    // the gym superset note does not show on the fourth day
+    await page.evaluate(() => window.showPanel('arms', null)); await page.waitForTimeout(200);
+    want(await page.evaluate(() => ![...document.querySelectorAll('#panel-arms *')].some(e =>
+      e.offsetParent && e.children.length === 0 && /בצע את שני התרגילים ברצף בלי מנוחה/.test(e.textContent))),
+      'ביום הרביעי מופיעה הערת סופרסט של המכון שאומרת בלי מנוחה');
+    want(await page.evaluate(() => [...document.querySelectorAll('#panel-arms .dw-more summary')].some(x => x.textContent === 'מתי עוצרים')),
+      'אין כרטיס "מתי עוצרים" ביום האימון');
+    // moving between three and four days keeps the block
+    await profile({ workout_freq: 3 }, { pf_meso_start: daysAgo(15) });
+    const wk = await page.evaluate(() => window.currentWave(window._resolvePlan(window.getActiveUser())).week);
+    await page.evaluate(() => {
+      window.showPanel('settings', null);
+      document.getElementById('sf-workout-freq').value = '4';
+      window._syncHomeEq(); window.saveSettingsForm();
+    });
+    await page.waitForTimeout(400);
+    const after4 = await page.evaluate(() => ({ key: window._getPlanKey(window.getActiveUser()), week: window.currentWave(window._resolvePlan(window.getActiveUser())).week }));
+    want(after4.key === 'home_kb4' && after4.week === wk && wk > 1, 'מעבר בין 3 ל-4 אימוני קטלבל החזיר את המחזור לשבוע 1: ' + JSON.stringify(after4) + ' היה ' + wk);
+    // a new block starts on Sunday, the first day of the strip
+    await page.evaluate(() => { localStorage.removeItem('pf_meso_start'); });
+    want(await page.evaluate(() => new Date(window._mesoStart() + 'T00:00:00').getDay()) === 0, 'מחזור חדש מתחיל ביום שני ולא ביום ראשון');
+    // without a bar, the warm-up does not send anyone to hang from it
+    await profile({ workout_freq: 4, pullup_bar: 'no' });
+    await page.evaluate(() => window.showPanel('push', null)); await page.waitForTimeout(200);
+    want(await page.evaluate(() => ![...document.querySelectorAll('#panel-push .dw-warm li')].some(l => /תלייה מהמוט/.test(l.textContent))
+      && !/מתח/.test(window._resolvePlan(window.getActiveUser()).days[0].supersets[0].note)),
+      'בלי מוט מתח, החימום והערות הזוג עדיין מדברים על מתח');
+    // the exercise window does not store rows that were left empty
+    await profile({});
+    await page.evaluate(() => window.openModal('kbRow')); await page.waitForTimeout(250);
+    await page.fill('#msl-kbRow-kg-1', '16'); await page.fill('#msl-kbRow-reps-1', '10');
+    await page.evaluate(() => document.querySelector('.msl-save-btn').click()); await page.waitForTimeout(250);
+    const rowLog = await page.evaluate(() => (JSON.parse(localStorage.getItem('pf_setlog2') || '{}').kbRow || [])[0]?.sets || []);
+    want(rowLog.length === 1 && rowLog[0].kg === 16, 'חלון התרגיל שמר שורות ריקות כסטים: ' + JSON.stringify(rowLog));
+    await page.evaluate(() => window.closeModal());
+
+    // ── what the engine knows is on the screen, readable and reachable ──
+    const pressLog = JSON.stringify({ kbPress: [
+      { date: daysAgo(3), sets: [16, 16, 16, 16].map((kg, i) => ({ kg, reps: [8, 8, 7, 6][i], i })) },
+      { date: daysAgo(7), sets: [16, 16, 16, 16].map((kg, i) => ({ kg, reps: [7, 6, 6, 5][i], i })) }] });
+    await profile({ workout_freq: 4 }, { pf_setlog2: pressLog });
+    await page.evaluate(() => window.showPanel('push', null)); await page.waitForTimeout(250);
+    const card = await page.evaluate(() => {
+      const sm = document.querySelector('#panel-push .dw-more summary');
+      const body = getComputedStyle(document.querySelector('#panel-push .day-wave') || document.body);
+      return { rir: document.querySelector('#panel-push .dw-rir').textContent,
+        panel: document.getElementById('panel-push').innerText,
+        sumColor: getComputedStyle(sm).color, noteColor: getComputedStyle(document.querySelector('#panel-push .dw-note')).color,
+        chev: parseFloat(getComputedStyle(sm, '::after').width) };
+    });
+    want(/ברזרבה/.test(card.rir) && !/RIR/.test(card.panel), 'כרטיס היום מציג את הקיצור RIR בלי לומר מה הוא: ' + card.rir);
+    want(card.sumColor !== card.noteColor && card.chev >= 6, 'שורות החימום, ההתקדמות והעצירה נראות כמו טקסט אפור בלי חץ');
+    await page.evaluate(() => window.openModal('kbPress')); await page.waitForTimeout(300);
+    const mod = await page.evaluate(() => ({
+      tgt: (document.querySelector('#m-target .gym-target-val') || {}).textContent || '',
+      goal: !!document.querySelector('#m-target .kb-goal'),
+      ph: document.getElementById('msl-kbPress-kg-1').placeholder,
+      cat: document.getElementById('m-hero-cat').textContent,
+      tgtTop: document.querySelector('#m-target').getBoundingClientRect().top, demoTop: document.getElementById('m-demo').getBoundingClientRect().top,
+    }));
+    want(/16/.test(mod.tgt) && mod.goal, 'חלון התרגיל לא מציג את היעד של היום ואת הדרך לקטלבל הבא: ' + JSON.stringify(mod));
+    want(mod.tgtTop < mod.demoTop, 'היעד של היום מופיע מתחת לסרטונים');
+    want(mod.ph === '16', 'שדה המשקל בחלון התרגיל לא מציע את משקל היעד: ' + mod.ph);
+    want(!/^יום/.test(mod.cat), 'חלון התרגיל קורא לשריר "יום": ' + mod.cat);
+    // one sweep of the exercise window and of both session screens: nothing
+    // under 12px, no control under 44px tall, every control has a name
+    const sweep = sel => page.evaluate(sel => {
+      const bad = [];
+      document.querySelectorAll(sel + ' *').forEach(el => {
+        if (!el.offsetParent) return;
+        const nm = (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : el.tagName.toLowerCase());
+        if ([...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1) && parseFloat(getComputedStyle(el).fontSize) < 11.9) bad.push('קטן ' + nm);
+        if (el.matches('button,a[href],summary,select,input:not([type=checkbox])')) {
+          const b = el.getBoundingClientRect();
+          if (b.height && b.height < 43.5) bad.push('נמוך ' + nm + ' ' + Math.round(b.height));
+          if (!((el.textContent || '').trim() || el.getAttribute('aria-label'))) bad.push('בלי שם ' + nm);
+        }
+      });
+      return [...new Set(bad)];
+    }, sel);
+    let swp = await sweep('.modal');
+    want(!swp.length, 'חלון התרגיל: ' + swp.join(', '));
+    await page.evaluate(() => window.closeModal()); await page.waitForTimeout(300);
+    swp = await sweep('#panel-push');
+    want(!swp.length, 'מסך יום האימון: ' + swp.join(', '));
+    await startGym('push');
+    swp = await sweep('.gym-overlay');
+    want(!swp.length, 'מצב אימון, תרגיל בודד: ' + swp.join(', '));
+    want(await page.evaluate(() => /ספירה בקול/.test(document.getElementById('gym-tempo-btn').textContent)), 'הכפתור "קצב כבוי" לא מסביר מה הוא עושה');
+    await page.click('#gym-tempo-btn'); await page.waitForTimeout(100);
+    want(await page.evaluate(() => { const b = document.getElementById('gym-tempo-btn'); return /ספירה בקול: פועלת/.test(b.textContent) && b.getAttribute('aria-pressed') === 'true'; }),
+      'אחרי הפעלה, כפתור הספירה בקול לא אומר שהוא פועל');
+    await page.click('#gym-tempo-btn'); await page.waitForTimeout(100);
+    await page.click('#gym-chk-0'); await page.waitForTimeout(200);
+    want(await page.evaluate(() => document.getElementById('gym-chk-0').getAttribute('aria-pressed')) === 'true', 'כפתור סימון הסט לא מדווח לקורא מסך שהסט סומן');
+    await page.click('#gym-chk-0'); await page.waitForTimeout(200);
+    await page.click('#gym-next'); await page.waitForTimeout(300);
+    swp = await sweep('.gym-overlay');
+    want(!swp.length, 'מצב אימון, זוג: ' + swp.join(', '));
+    const tw = await page.evaluate(() => [...document.querySelectorAll('.gym-body .gym-target')].map(t => Math.round(t.getBoundingClientRect().width)));
+    want(tw.length === 2 && tw[0] === tw[1], 'שני כרטיסי היעד של הזוג ברוחב שונה: ' + tw.join('/'));
+    await closeGym();
+
+    // ── round two: the brain is where the decisions are made ──
+    await profile({ workout_freq: 4 });
+    const first = await page.evaluate(() => ['kbPress', 'kbGobletSquat', 'kbGetUp', 'kbSwing'].map(k => { const r = window.prescribe(k); return [r.kg, r.reason]; }));
+    want(first[0][0] === 16 && /16/.test(first[0][1]) && first[1][0] === 20 && first[2][0] == null && first[3][0] === 20,
+      'אימון ראשון עם שני קטלבלים: לא נאמר איזה מהם להרים: ' + JSON.stringify(first));
+    await profile({ workout_freq: 4, kb_weights: [12] });
+    want(await page.evaluate(() => window.prescribe('kbGobletSquat').kg) === 12, 'אימון ראשון עם קטלבל אחד: המשקל שלו לא מוצע');
+    await profile({ workout_freq: 4 }, { pf_setlog2: pressLog });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.evaluate(() => window.showPanel('dashboard', null)); await page.waitForTimeout(300);
+    const dash = await page.evaluate(() => ({ wave: (document.querySelector('.hero-wave-chip') || {}).textContent || '',
+      chips: [...document.querySelectorAll('#dash-week-row .dash-day-chip')].map(c => { const b = c.getBoundingClientRect(); return b.width > 20 && b.left >= 0 && b.right <= innerWidth; }) }));
+    want(/שבוע/.test(dash.wave), 'מסך הבית לא אומר באיזה שבוע במחזור נמצאים');
+    want(dash.chips.length === 7 && dash.chips.every(Boolean), 'רצועת השבוע במסך הבית נחתכת בקצה המסך: ' + JSON.stringify(dash.chips));
+    await page.evaluate(() => window.showPanel('schedule', null)); await page.waitForTimeout(300);
+    const wb = await page.evaluate(() => [...document.querySelectorAll('.week-bar .day-cell')].map(c => {
+      const b = c.getBoundingClientRect();
+      const cut = [...c.querySelectorAll('.dc-name,.dc-type')].some(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || parseFloat(getComputedStyle(e).fontSize) < 11.9));
+      return b.width > 20 && b.left >= 0 && b.right <= innerWidth && !cut && c.innerText.trim().length > 0; }));
+    want(wb.length === 7 && wb.every(Boolean), 'בלוח השבועי שמות הימים או האימונים נחתכים או קטנים מדי: ' + JSON.stringify(wb));
+    await page.evaluate(() => window.showPanel('push', null)); await page.waitForTimeout(300);
+    const dayp = await page.evaluate(() => {
+      const row = [...document.querySelectorAll('#panel-push .ex-table tbody tr[onclick]')].find(r => /לחיצת כתף/.test(r.textContent));
+      const btn = document.querySelector('#panel-push .gym-mode-btn'), wave = document.querySelector('#panel-push .day-wave');
+      return { tgt: (row.querySelector('.ex-tgt') || {}).textContent || '', btnTop: btn.getBoundingClientRect().top, waveTop: wave.getBoundingClientRect().top,
+        resetIn: !!document.querySelector('#panel-push .dw-more .dw-reset'), resetOut: !!document.querySelector('#panel-push .day-wave > .dw-reset'),
+        dash: [...document.querySelectorAll('#panel-push .rest-cell')].some(c => c.textContent.trim() === '—') };
+    });
+    want(/16/.test(dayp.tgt), 'שורת התרגיל ביום האימון לא אומרת איזה משקל להרים: ' + dayp.tgt);
+    want(dayp.btnTop < dayp.waveTop, 'כפתור התחלת האימון נדחק מתחת לכרטיס המחזור');
+    want(dayp.resetIn && !dayp.resetOut, 'כפתור איפוס המחזור גלוי בכרטיס היום, ליד כפתור ההתחלה');
+    want(!dayp.dash, 'בשורת התרגיל מופיע קו בודד במקום זמן מנוחה');
+    // keyboard: a row opens with Enter and closing returns to it
+    await page.focus('#panel-push .ex-table tbody tr[onclick]');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(350);
+    const kOpen = await page.evaluate(() => document.getElementById('modal-overlay').classList.contains('open'));
+    const mord = await page.evaluate(() => ({ cols: !!document.querySelector('.msl-cols'),
+      altLast: !!(document.getElementById('m-setlog-section').compareDocumentPosition(document.getElementById('m-alt-wrap')) & 4),
+      pill: getComputedStyle(document.querySelector('.info-pill strong')).color }));
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    const kBack = await page.evaluate(() => document.activeElement.tagName);
+    want(kOpen && kBack === 'TR', 'שורת תרגיל לא נפתחת במקלדת, או שהמיקוד לא חוזר אליה בסגירה: ' + kOpen + ' ' + kBack);
+    want(mord.cols && mord.altLast, 'חלון התרגיל: אין כותרות לשדות הרישום, או ש"החלף תרגיל" לפני הרישום');
+    want(!/255, 90, 82|255, 107, 107/.test(mord.pill) && mord.pill !== 'rgb(255, 0, 0)', 'נתוני התרגיל (מנוחה, עצימות) צבועים באדום של שגיאה: ' + mord.pill);
+    // a pair at 360: the first boxes are on the first screen, the plan's rest
+    // is one of the timer's choices, and the next set stays in sight
+    await startGym('push');
+    await page.click('#gym-next'); await page.waitForTimeout(400);
+    const pv = await page.evaluate(() => { const i = document.getElementById('gym-p-chk-0-a').getBoundingClientRect(); const f = document.querySelector('.rpe-wrap').getBoundingClientRect(); return [Math.round(i.bottom), Math.round(f.top)]; });
+    want(pv[0] <= pv[1], 'בזוג, שדות הסבב הראשון מתחת לקו המסך בטלפון צר: ' + pv.join('/'));
+    await page.fill('#gym-p-reps-0-a', '5'); await page.click('#gym-p-chk-0-a'); await page.waitForTimeout(200);
+    await page.fill('#gym-p-kg-0-b', '16'); await page.fill('#gym-p-reps-0-b', '8'); await page.click('#gym-p-chk-0-b'); await page.waitForTimeout(900);
+    const rt = await page.evaluate(() => { const n = document.querySelector('#gym-body .gym-check:not(.done)').getBoundingClientRect(); const z = document.getElementById('gym-rest-timer').getBoundingClientRect();
+      const h = document.querySelector('.gym-header').getBoundingClientRect();
+      return { chips: [...document.querySelectorAll('.grt-presets button')].filter(b => b.offsetParent).map(b => b.textContent + (b.classList.contains('active') ? '*' : '')), seen: n.top >= h.bottom - 1 && n.bottom <= z.top + 1 }; });
+    want(rt.chips.includes('1:45*') && rt.chips.length === 4, 'המנוחה של התוכנית (1:45) אינה אחת מאפשרויות הטיימר: ' + rt.chips.join(' '));
+    want(rt.seen, 'אחרי סימון סט, הסט הבא מוסתר מאחורי טיימר המנוחה');
+    await closeGym();
+    await page.setViewportSize({ width: 390, height: 844 });
 
     return { skipped: false, checks, problems, errors };
   } finally {

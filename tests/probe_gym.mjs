@@ -62,7 +62,7 @@ export async function gymProbe() {
     const val = id => page.evaluate(i => document.getElementById(i)?.value, id);
     const plan = await page.evaluate(() => {
       const d = window.WORKOUT_PLANS.home_kb3.days;
-      return { a0: window.EX[d[0].exercises[0]].name, b0: window.EX[d[1].exercises[0]].name };
+      return { a0: window.EX[d[0].exercises[0]].name, b0: window.EX[d[2].exercises[0]].name };
     });
 
     // ── day A: an unpaired lift, then a pair ───────────────────────────────
@@ -112,7 +112,7 @@ export async function gymProbe() {
 
     // ── a second workout in the same visit ────────────────────────────────
     await page.locator('.gym-done-screen >> text=סגור').click(); await page.waitForTimeout(300);
-    await start('pull');
+    await start('legs');
     want(await nextShown(), 'באימון השני באותו ביקור כפתור "הבא" נעלם — אי אפשר להתקדם');
     want(await title() === plan.b0, 'האימון השני לא נפתח בתרגיל הראשון שלו: ' + await title());
     await page.click('#gym-chk-0'); await page.waitForTimeout(250);
